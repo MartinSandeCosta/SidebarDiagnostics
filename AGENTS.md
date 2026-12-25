@@ -1,0 +1,19 @@
+# Working on Sidebar Diagnostics
+
+## Start with the requested scope
+
+- This branch holds planning documents. Work on 4.0 in `develop`. Read the [branch rules](docs/roadmap.md#branch-and-release-policy) before preparing a release. Keep main production-only.
+- For a 4.0 change, start at [the work queue](docs/features/README.md). Read the assigned brief and its linked contracts. Use [PRODUCT.md](PRODUCT.md) for intent, [ARCHITECTURE.md](ARCHITECTURE.md) for ownership and [DESIGN.md](DESIGN.md) for UI.
+- Complete the assigned task and its checks. Leave unrelated tasks and the legacy solution alone. Report the checks run and any Windows evidence still missing. Use historical reviews as background.
+
+## Tools and checks
+
+- Use Nix for host tool installation. Preserve repository package management, bootstrap scripts, dependency workflows and CI unless the user specifically requests a migration. Never change CI to compensate for a local limitation.
+- On Apple Silicon macOS, run `./dev/mac` from the root to verify tools. In the briefs, replace the leading `dotnet` with `./dev/mac` for Core commands. Use the [Mac guide](dev/README.md) for Windows cross-builds. Keep CLI state in `dev/.local/`. Do not install tools into the user's Nix profile. Leave native Windows checks pending on macOS.
+- For task 00 onwards run `dotnet test tests/Sidebar.Core.Tests/Sidebar.Core.Tests.csproj -c Release` from the root with the .NET 10 SDK. Each desktop brief adds Windows checks.
+- For UI work, use Impeccable when available and compare the rendered result with the [visual references](docs/design/README.md). Verify the actual Windows surface. A source scan cannot establish layout or keyboard behavior.
+- Keep the new app independent of the legacy updater, startup task, settings writes and driver binaries. Leave Windows protections enabled.
+
+## Writing and contributions
+
+Use plain prose, hyphens in place of em dashes and no Markdown blockquotes. Explain each decision once. Omit co-author trailers from commits and AI co-author references from pull requests.

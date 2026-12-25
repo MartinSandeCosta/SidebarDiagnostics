@@ -1,10 +1,20 @@
-<h1><img src="https://cdn.rawgit.com/ArcadeRenegade/SidebarDiagnostics/master/sidebar.ico" width="64" height="64" /> Sidebar Diagnostics</h1>
+# Sidebar Diagnostics
 
-A simple sidebar for Windows desktop that displays hardware diagnostic information.
+A Windows desktop sidebar for CPU, memory, graphics, network and storage readings.
 
-### Download
+**Planning branch for Windows 11.** [Production](https://github.com/MartinSandeCosta/SidebarDiagnostics/tree/main) remains at 3.6.3. See [develop](https://github.com/MartinSandeCosta/SidebarDiagnostics/tree/develop) for work in progress. Windows compatibility still requires native testing. Future public downloads will appear in [this fork's GitHub Releases](https://github.com/MartinSandeCosta/SidebarDiagnostics/releases).
 
-Go to the <a href="https://github.com/ArcadeRenegade/SidebarDiagnostics/releases">releases tab</a>.
+## Plan and development
+
+- [Check the Mac development environment](dev/README.md) before assigning work on Apple Silicon.
+- [Start with the first work briefs](docs/features/README.md) for scope, dependencies, examples and verification.
+- [Product](PRODUCT.md) and [roadmap](docs/roadmap.md) describe the experience and release criteria.
+- [Architecture](ARCHITECTURE.md) and [design](DESIGN.md) define how the parts fit together. [View the UI studies](docs/design/README.md).
+- [Source investigation](docs/research/baseline.md) and [readiness review](docs/research/readiness.md) explain the main risks.
+
+## Original 3.6.3 documentation
+
+The notes below describe [ArcadeRenegade's upstream project](https://github.com/ArcadeRenegade/SidebarDiagnostics), including its author, older Windows targets and original dependencies. Its [historical release](https://github.com/ArcadeRenegade/SidebarDiagnostics/releases/tag/v3.6.3) uses a hardware library that embeds WinRing0. See the [driver findings](docs/research/baseline.md) before evaluating the legacy build.
 
 ### Features
 * Monitors CPU, RAM, GPU, network, and logical drives.

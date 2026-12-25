@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T22:52:37Z",
+  "title": "Sidebar Diagnostics UI guide",
+  "extensions": {
+    "colorMeta": {
+      "rail": {
+        "role": "neutral",
+        "displayName": "Sidebar background",
+        "canonical": "oklch(0% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "reading": {
+        "role": "neutral",
+        "displayName": "Reading on dark",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Secondary label",
+        "canonical": "oklch(87.771% 0.00527 247.88)",
+        "tonalRamp": [
+          "oklch(15% 0.00527 247.88)",
+          "oklch(26% 0.00527 247.88)",
+          "oklch(38% 0.00527 247.88)",
+          "oklch(49% 0.00527 247.88)",
+          "oklch(61% 0.00527 247.88)",
+          "oklch(72% 0.00527 247.88)",
+          "oklch(84% 0.00527 247.88)",
+          "oklch(95% 0.00527 247.88)"
+        ]
+      },
+      "selected": {
+        "role": "neutral",
+        "displayName": "Selected row",
+        "canonical": "oklch(38.568% 0.00936 260.72)",
+        "tonalRamp": [
+          "oklch(15% 0.00936 260.72)",
+          "oklch(26% 0.00936 260.72)",
+          "oklch(38% 0.00936 260.72)",
+          "oklch(49% 0.00936 260.72)",
+          "oklch(61% 0.00936 260.72)",
+          "oklch(72% 0.00936 260.72)",
+          "oklch(84% 0.00936 260.72)",
+          "oklch(95% 0.00936 260.72)"
+        ]
+      },
+      "warning": {
+        "role": "warning",
+        "displayName": "Active alert on dark",
+        "canonical": "oklch(75.612% 0.14592 25.59)",
+        "tonalRamp": [
+          "oklch(15% 0.14592 25.59)",
+          "oklch(26% 0.14592 25.59)",
+          "oklch(38% 0.14592 25.59)",
+          "oklch(49% 0.14592 25.59)",
+          "oklch(61% 0.14592 25.59)",
+          "oklch(72% 0.14592 25.59)",
+          "oklch(84% 0.14592 25.59)",
+          "oklch(95% 0.14592 25.59)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "History window",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "History text",
+        "canonical": "oklch(24.867% 0.01835 251.97)",
+        "tonalRamp": [
+          "oklch(15% 0.01835 251.97)",
+          "oklch(26% 0.01835 251.97)",
+          "oklch(38% 0.01835 251.97)",
+          "oklch(49% 0.01835 251.97)",
+          "oklch(61% 0.01835 251.97)",
+          "oklch(72% 0.01835 251.97)",
+          "oklch(84% 0.01835 251.97)",
+          "oklch(95% 0.01835 251.97)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "History details",
+        "canonical": "oklch(45.338% 0.02759 246.46)",
+        "tonalRamp": [
+          "oklch(15% 0.02759 246.46)",
+          "oklch(26% 0.02759 246.46)",
+          "oklch(38% 0.02759 246.46)",
+          "oklch(49% 0.02759 246.46)",
+          "oklch(61% 0.02759 246.46)",
+          "oklch(72% 0.02759 246.46)",
+          "oklch(84% 0.02759 246.46)",
+          "oklch(95% 0.02759 246.46)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Selected range and data line",
+        "canonical": "oklch(49.913% 0.13012 246.62)",
+        "tonalRamp": [
+          "oklch(15% 0.13012 246.62)",
+          "oklch(26% 0.13012 246.62)",
+          "oklch(38% 0.13012 246.62)",
+          "oklch(49% 0.13012 246.62)",
+          "oklch(61% 0.13012 246.62)",
+          "oklch(72% 0.13012 246.62)",
+          "oklch(84% 0.13012 246.62)",
+          "oklch(95% 0.13012 246.62)"
+        ]
+      },
+      "incident": {
+        "role": "error",
+        "displayName": "History alert",
+        "canonical": "oklch(49.553% 0.15704 29.17)",
+        "tonalRamp": [
+          "oklch(15% 0.15704 29.17)",
+          "oklch(26% 0.15704 29.17)",
+          "oklch(38% 0.15704 29.17)",
+          "oklch(49% 0.15704 29.17)",
+          "oklch(61% 0.15704 29.17)",
+          "oklch(72% 0.15704 29.17)",
+          "oklch(84% 0.15704 29.17)",
+          "oklch(95% 0.15704 29.17)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "group": {
+        "displayName": "Group",
+        "purpose": "Hardware group headings"
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Changing numbers and units"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading labels and controls"
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Source, time and status details"
+      }
+    },
+    "shadows": [
+      {
+        "name": "flyout",
+        "value": "0 8px 24px rgba(0,0,0,0.12)",
+        "purpose": "Illustrates window elevation in the study. Use system elevation in Windows."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "Default sidebar",
+        "value": "180px"
+      },
+      {
+        "name": "Wider example",
+        "value": "240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Reading",
+      "kind": "button",
+      "refersTo": "metric",
+      "description": "A complete reading and its unit share one target.",
+      "html": "<div class=\"ds-strip\"><button type=\"button\" class=\"ds-reading\" aria-label=\"CPU busy 19%\">Busy <strong>19%</strong></button></div>",
+      "css": ".ds-strip { width:162px; background:#212223; padding:9px; font: 400 14px/20px \"Segoe UI Variable\",\"Segoe UI\",sans-serif; font-variant-numeric: tabular-nums; } .ds-reading { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:32px; padding:6px; border:0; border-radius:4px; background:transparent; color:#d4d7da; font:inherit; } .ds-reading strong { font-weight:600; color:#fff; } .ds-reading:hover { background:#36393c; } .ds-reading:focus-visible { outline:2px solid white; outline-offset:1px; } .ds-reading:active { background:#414449; }"
+    },
+    {
+      "name": "Selected reading",
+      "kind": "button",
+      "refersTo": "metric-selected",
+      "description": "The metric stays highlighted while its graph is open.",
+      "html": "<div class=\"ds-strip\"><button type=\"button\" class=\"ds-reading\" aria-label=\"CPU busy 19%\">Busy <strong>19%</strong></button></div>",
+      "css": ".ds-strip { width:162px; background:#212223; padding:9px; font: 400 14px/20px \"Segoe UI Variable\",\"Segoe UI\",sans-serif; font-variant-numeric: tabular-nums; } .ds-reading { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:32px; padding:6px; border:0; border-radius:4px; background:#414449; color:#d4d7da; font:inherit; } .ds-reading strong { font-weight:600; color:#fff; } .ds-reading:hover { background:#36393c; } .ds-reading:focus-visible { outline:2px solid white; outline-offset:1px; } .ds-reading:active { background:#414449; }"
+    },
+    {
+      "name": "Active alert",
+      "kind": "button",
+      "refersTo": "metric-alert",
+      "description": "Text gives the opening time even without color.",
+      "html": "<div class=\"ds-strip\"><div class=\"ds-notice\">High CPU since 10:43:40</div><button type=\"button\" class=\"ds-reading\" aria-label=\"CPU busy 91%\">Busy <strong>91%</strong></button></div>",
+      "css": ".ds-strip { width:162px; background:#212223; padding:9px; font: 400 14px/20px \"Segoe UI Variable\",\"Segoe UI\",sans-serif; font-variant-numeric: tabular-nums; } .ds-reading { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:32px; padding:6px; border:0; border-radius:4px; background:transparent; color:#d4d7da; font:inherit; } .ds-reading strong { font-weight:600; color:#ff887f; } .ds-reading:hover { background:#36393c; } .ds-reading:focus-visible { outline:2px solid white; outline-offset:1px; } .ds-reading:active { background:#414449; } .ds-notice { color:#ff887f; padding:0 6px; font-size:12px; line-height:18px; }"
+    },
+    {
+      "name": "Selected time range",
+      "kind": "button",
+      "refersTo": "range-active",
+      "description": "One selected interval in the graph window.",
+      "html": "<button type=\"button\" class=\"ds-range\" aria-pressed=\"true\">5 min</button>",
+      "css": ".ds-range { font: 400 14px/20px \"Segoe UI Variable\",\"Segoe UI\",sans-serif; font-variant-numeric: tabular-nums; font-weight:600; color:#fff; background:#0067a8; border:0; padding:8px 10px; } .ds-range:hover { background:#00578f; } .ds-range:focus-visible { outline:2px solid #1b222a; outline-offset:2px; } .ds-range:active { background:#004b7b; }"
+    },
+    {
+      "name": "History window",
+      "kind": "custom",
+      "refersTo": "history",
+      "description": "The source and time span stay next to the summary.",
+      "html": "<section class=\"ds-history\"><strong>CPU busy time</strong><div>10:40 to 10:45 UTC</div>Latest 19% · Average 36.1% · Peak 95%</section>",
+      "css": ".ds-history { font: 400 14px/20px \"Segoe UI Variable\",\"Segoe UI\",sans-serif; font-variant-numeric: tabular-nums; padding:24px; background:#fff; color:#1b222a; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); } .ds-history strong { font-size:20px; line-height:28px; font-weight:600; } .ds-history div { color:#4a5865; margin:4px 0 16px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A quiet desktop sidebar.",
+    "overview": "Keep the clock and familiar hardware groups in sight. The useful number should be easy to find in the same place every time. Open the graph beside its source only when requested.\n\nPreserve the 3.6.3 visual identity. The starting points are original defaults, sidebar styles and grouped readings. The visual studies show how to improve legibility without filling the desktop with controls. The earlier web demo belongs to the research record.",
+    "keyCharacteristics": [
+      "Start with a 180 DIP strip at the right edge, 15 DIP content insets and 20 DIP between groups.",
+      "Align values to the trailing edge when they fit.",
+      "Lay out the graph toward the desktop interior."
+    ],
+    "rules": [],
+    "dos": [
+      "Keep values in predictable positions. Show extra context on demand.",
+      "Preserve the user's display, custom colors, width and metric choices."
+    ],
+    "donts": [
+      "Do not turn each reading into a card or replace the clock with branding.",
+      "Do not copy the browser preview's page header, reset button, permanent graph or footer into the Windows app."
+    ]
+  }
+}
