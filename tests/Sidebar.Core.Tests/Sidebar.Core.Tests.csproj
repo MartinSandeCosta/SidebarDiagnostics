@@ -24,6 +24,10 @@
   <ItemGroup>
     <None Include="..\..\docs\fixtures\cases.json" Link="cases.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\docs\fixtures\session.json" Link="session.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\SidebarDiagnostics\Properties\Resources*.resx"
+          Link="LegacyResources\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          WithCulture="false" />
   </ItemGroup>
 
 </Project>
