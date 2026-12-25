@@ -9,6 +9,7 @@ public sealed record IncidentSummary(string Headline, string? Duration, long? Ma
 public sealed class GraphModel
 {
     private readonly ReplaySession _session;
+    private readonly TimeFormat _timeFormat;
     public Metric Metric { get; }
     public HistorySnapshot Data { get; }
     public PlotData Plot { get; }
@@ -20,9 +21,10 @@ public sealed class GraphModel
     public IReadOnlyList<IncidentSummary> Incidents { get; }
     public string? ThresholdLabel => Threshold is double threshold ? $"{Metric.Format(threshold)} threshold" : null;
 
-    public GraphModel(ReplaySession session, Metric metric, int minutes = 5)
+    public GraphModel(ReplaySession session, Metric metric, int minutes = 5, TimeFormat? timeFormat = null)
     {
         _session = session;
+        _timeFormat = timeFormat ?? TimeFormat.Replay;
         Metric = metric;
         Data = session.Snapshot(metric.Id, minutes);
         Plot = new PlotData(Data);
@@ -54,8 +56,8 @@ public sealed class GraphModel
 
     private static string Seconds(long ms) => (ms / 1000d).ToString("0.###", CultureInfo.InvariantCulture);
 
-    public string Time(long atMs, bool seconds = true) => _session.OriginUtc.AddMilliseconds(atMs)
-        .ToString(seconds ? "HH:mm:ss" : "HH:mm", CultureInfo.InvariantCulture);
+    public string Time(long atMs, bool seconds = true) =>
+        _timeFormat.Time(_session.OriginUtc.AddMilliseconds(atMs), seconds);
 
     public string Inspect(int index)
     {
@@ -70,6 +72,6 @@ public sealed class GraphModel
         return $"{Time(point.AtMs)} UTC · {Metric.Title} · {value}";
     }
 
-    public GraphModel Select(Metric metric) => new(_session, metric, Data.Minutes);
-    public GraphModel Range(int minutes) => new(_session, Metric, minutes);
+    public GraphModel Select(Metric metric) => new(_session, metric, Data.Minutes, _timeFormat);
+    public GraphModel Range(int minutes) => new(_session, Metric, minutes, _timeFormat);
 }

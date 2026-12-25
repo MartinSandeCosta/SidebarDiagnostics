@@ -4,7 +4,7 @@ namespace Sidebar.Presentation.Tests;
 
 public sealed class DisplayTests
 {
-    private static ReplaySession Load(Action<JsonNode>? change = null)
+    internal static ReplaySession Load(Action<JsonNode>? change = null)
     {
         var root = JsonNode.Parse(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "session.json")))!;
         root["expectCpuWindows"] = "ignored";

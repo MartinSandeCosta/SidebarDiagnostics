@@ -53,19 +53,19 @@ public sealed class SidebarModel
     public IReadOnlyList<MetricGroup> Groups { get; }
     public double Width { get; }
 
-    public SidebarModel(ReplaySession session, double width = 180)
+    public SidebarModel(ReplaySession session, double width = 180, TimeFormat? timeFormat = null)
     {
         if (!double.IsFinite(width) || width <= 0) throw new ArgumentOutOfRangeException(nameof(width));
         Width = width;
-        var culture = CultureInfo.GetCultureInfo("en-US");
-        Clock = session.NowUtc.ToString("h:mm:ss tt", culture);
-        Date = session.NowUtc.ToString("M/d/yyyy", culture);
+        var format = timeFormat ?? TimeFormat.Replay;
+        Clock = format.Clock(session.NowUtc);
+        Date = format.Date(session.NowUtc);
 
         MetricRow Row(Metric metric)
         {
             var snapshot = session.Snapshot(metric.Id, 1);
             var warning = metric.Id == session.WatchedId && session.ActiveIncident is { } active
-                ? $"High {metric.Group} since {session.OriginUtc.AddMilliseconds(active.OpenedAtMs):HH:mm:ss}" : null;
+                ? $"High {metric.Group} since {format.Time(session.OriginUtc.AddMilliseconds(active.OpenedAtMs))}" : null;
             return new(metric, metric.Describe(snapshot), Metric.Age(snapshot),
                 metric.Id == "volume.c.used" ? snapshot.Latest : null, warning);
         }
