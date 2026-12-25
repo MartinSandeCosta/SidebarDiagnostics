@@ -1,6 +1,6 @@
 # Delivery plan for Windows 11
 
-**Windows 11 only, x64 first.** The [Mac milestones](#progress-record) are complete. [Windows acceptance](windows-validation.md) is pending. [Product](../PRODUCT.md) · [First work briefs](features/README.md) · [Source review](research/baseline.md)
+**Windows 11 only, x64 first.** The [first replay milestones](#progress-record) are complete. Continue with [portable implementation](#next-mac-tasks) while arranging [Windows acceptance](windows-validation.md). [Product](../PRODUCT.md) · [First work briefs](features/README.md) · [Source review](research/baseline.md)
 
 ## Experience to validate
 
@@ -35,11 +35,26 @@ Run the [disposable tool check](https://github.com/MartinSandeCosta/SidebarDiagn
 | M4 | [4a34da6](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/4a34da65c8233d8a44f99393f2f441388c1a5ba1) compiled the WPF app and native test project for win-x64 with zero warnings. The output includes the original session file. The dependency manifest has no legacy sensor library, driver or updater. No Windows execution yet. |
 | M5 | [219a6c5](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/219a6c51581602e37b05a6a24960564938322236) passed 44 Core tests. Counter arithmetic and display geometry are pure calculations. Windows providers and shell integration are outstanding. |
 
-**Mac queue complete.** At [f920dd2](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/f920dd2d64af640780a44e1c327e7e4593b20950), [the verification script](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/verify-mac.sh) passed from a clean export of the development sources and fixtures on Apple Silicon. All 44 Core and 26 presentation tests passed. The Windows application and its native test project compiled without warnings or errors. The next step is W1 using exactly that commit. The replay shows synthetic data only.
+**First replay verified on macOS.** At [f920dd2](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/f920dd2d64af640780a44e1c327e7e4593b20950), [the verification script](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/verify-mac.sh) passed from a clean export of the development sources and fixtures on Apple Silicon. All 44 Core and 26 presentation tests passed. The Windows application and its native test project compiled without warnings or errors. The replay shows synthetic data only. This is the Windows smoke-test baseline. The [environment investigation](research/windows-requirements.md) also reproduced a warning-time formatting bug under Finnish regional settings.
 
-## Windows 11 x64 work in dependency order
+## Next Mac tasks
 
-Take the tested `develop` commit to Windows. A successful cross-build proves compilation only. Capture the build, account, displays and results in a copy of the [native checklist](windows-validation.md).
+The first five briefs describe the replay. Continue the following work on `develop` independently of W1. Keep the replay usable throughout. M6 is a small first assignment. M7 and M8 can proceed separately. Each row has a portable acceptance check and a later Windows check.
+
+| Order | Work to do now | Mac acceptance | Later check |
+|---|---|---|---|
+| M6 | Make the replay use one explicit culture for times. Test live locale selection separately. | Reproduce the [Finnish case](research/windows-requirements.md#what-was-verified), then pass all presentation tests under Finnish, Arabic and US English settings. Compare the active warning and graph at the same timestamp. | W1 checks fonts, bidirectional layout and clipping. |
+| M7 | Separate the [six-stream file reader](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/f920dd2d64af640780a44e1c327e7e4593b20950/src/Sidebar.Presentation/ReplaySession.cs#L36-L73) from a session that accepts live observations. Add independent sampling with a controlled clock. | Feed partial hardware sets. Stall one provider, keep others updating, cancel pending reads, restart after a gap and reject late callbacks. Replaying the original input must give the same numbers. | W3 connects Windows providers and compares measurements. |
+| M8 | Build a read-only settings import preview and resource fallback checks. | Cover absent, corrupt, oversized and older settings. Preserve order and aliases, flag unresolved IDs, leave startup and lookups disabled, and verify byte-for-byte unchanged input. Check placeholders across all 13 legacy translations. | W4 tests real files, hotkeys and sign-in. |
+| M9 | Add snooze, bounded incident retention and notification eligibility to the live session. | The [current evaluator](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/f920dd2d64af640780a44e1c327e7e4593b20950/src/Sidebar.Core/Alerts.cs#L47-L69) retains every event for its finite replay. Simulate a day of repeated incidents. Preserve active incidents through expiry, keep history while muted, and prevent duplicate or late notifications. | W4 tests OS delivery and activation. |
+| M10 | Model display selection and AppBar registration against a simulated shell. | Test adjusted bounds, duplicate callbacks, DPI-only changes, Explorer restart, preferred-display fallback and return. Every registered reservation gets removed once. | W2 exercises Explorer in a VM, then a real display dock. |
+| M11 | Test sensor identity and failure handling with recorded fixtures. Rehearse release staging. | Cover [thread and GPU identity](research/baseline.md), unavailable hardware, mixed units and missing access. Inspect self-contained x64 output, sample separation and license inventory. Keep ARM64 experimental. | W5 verifies devices. W6 validates a signed production candidate. |
+
+Use the [environment matrix](research/windows-requirements.md#where-to-run-each-remaining-check) for the minimum test environment. The portable pieces can be written and tested now. Windows bindings can be authored and cross-compiled here, with runtime acceptance tracked separately.
+
+## Windows 11 acceptance and integration
+
+Start W1 on an interactive Windows 11 x64 VM when available. Run it alongside the Mac queue. An Arm VM can give early feedback. Reserve hardware-specific claims for representative devices. Capture the build, account, displays and results in a copy of the [native checklist](windows-validation.md).
 
 | Order | Windows milestone | Exit condition |
 |---|---|---|

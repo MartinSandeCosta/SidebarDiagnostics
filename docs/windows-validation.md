@@ -2,7 +2,11 @@
 
 **Blank test plan.** No row records a pass. Use a copy for evidence. Mark each scenario Pass, Fail or Not run, and attach the commit, OS build, account type, display arrangement, DPI, text scale, selected edge and work area before and after the operation. Remove machine names and addresses from captures.
 
-## Start on a Windows 11 x64 PC
+## Select the environment
+
+Record the OS architecture, app architecture, VM or physical device, and whether the session uses a remote or local console. An interactive Windows 11 x64 VM is sufficient for the first replay pass. Record an Arm guest or an emulated run separately. Follow the [environment matrix](research/windows-requirements.md) for subsequent hardware tests. The [portable queue](roadmap.md#next-mac-tasks) can continue in parallel.
+
+## Start in a Windows 11 x64 desktop session
 
 Use a clean checkout of [the verified development commit](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/f920dd2d64af640780a44e1c327e7e4593b20950), a standard desktop session and a .NET 10 SDK. Run from the repository root. Allow network access for the initial restore. Then disconnect before launching the sample. Record the results against the actual commit and OS build.
 
@@ -15,7 +19,7 @@ dotnet test tests/Sidebar.Desktop.Tests/Sidebar.Desktop.Tests.csproj -c Release
 dotnet run --project src/Sidebar.Desktop/Sidebar.Desktop.csproj -c Release --no-restore
 ```
 
-Check the output for 44 Core tests and 26 presentation tests at this commit. The desktop test opens real WPF windows. Verify both the automated result and manual interaction. Record a failure before changing any expected value. Compare with [the static references](design/README.md).
+Check the output for 44 Core tests and 26 presentation tests at this commit. Record the active culture if the [known timestamp case](research/windows-requirements.md#what-was-verified) fails. The desktop test opens real WPF windows. Verify both the automated result and manual interaction. Record a failure before changing any expected value. Compare with [the static references](design/README.md).
 
 ## First replay window
 

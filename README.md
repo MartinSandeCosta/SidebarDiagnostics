@@ -6,7 +6,7 @@ A Windows desktop sidebar for CPU, memory, graphics, network and storage reading
 
 ## Plan and development
 
-[Mac milestones](docs/roadmap.md#progress-record) passed with 70 portable tests. The replay app cross-compiles. Its [Windows checks](docs/windows-validation.md) still need to run.
+The [initial replay](docs/roadmap.md#progress-record) passed 70 portable tests with the default settings. Continue with [the next Mac tasks](docs/roadmap.md#next-mac-tasks). See [which checks need Windows or real devices](docs/research/windows-requirements.md), including the cross-build results and a locale issue.
 
 - [Check the Mac development environment](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md) before assigning work on Apple Silicon.
 - [Start with the first work briefs](docs/features/README.md) for scope, dependencies, examples and verification.
