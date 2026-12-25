@@ -6,10 +6,10 @@ A Windows desktop sidebar for CPU, memory, graphics, network and storage reading
 
 ## Plan and development
 
-The [initial replay](docs/roadmap.md#progress-record) passed 70 portable tests with the default settings. Continue with [the next Mac tasks](docs/roadmap.md#next-mac-tasks). See [which checks need Windows or real devices](docs/research/windows-requirements.md), including the cross-build results and a locale issue.
+**[Start here on Windows 11](WINDOWS-HANDOFF.md).** The Mac milestones through M11 are complete. At [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e), 118 portable tests passed and the WPF app cross-compiled. W1 starts with the [native checklist](docs/windows-validation.md) and the existing offline replay. See [which tests need real devices](docs/research/windows-requirements.md).
 
 - [Check the Mac development environment](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md) before assigning work on Apple Silicon.
-- [Start with the first work briefs](docs/features/README.md) for scope, dependencies, examples and verification.
+- [Initial work briefs](docs/features/README.md) describe how the replay was built and tested.
 - [Product](PRODUCT.md) and [roadmap](docs/roadmap.md) describe the experience and release criteria.
 - [Architecture](ARCHITECTURE.md) and [design](DESIGN.md) define how the parts fit together. [View the UI studies](docs/design/README.md).
 - [Source investigation](docs/research/baseline.md) and [readiness review](docs/research/readiness.md) explain the main risks.

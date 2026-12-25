@@ -1,6 +1,6 @@
 # First implementation tasks
 
-Use these briefs on [develop](https://github.com/MartinSandeCosta/SidebarDiagnostics/tree/develop). Check the [milestones](../roadmap.md#progress-record) before assigning work. The first demonstration should answer “What caused that CPU alert?” using a fixed example. It should work offline without sensor access. Start at 00 and take one row per change. Each title opens a brief with its own inputs and finish line.
+These briefs describe the existing offline replay on [develop](https://github.com/MartinSandeCosta/SidebarDiagnostics/tree/develop). Review the [milestones](../roadmap.md#progress-record) for implementation evidence. [Continue at W1](../../WINDOWS-HANDOFF.md) to verify the replay in an interactive Windows session.
 
 | Order | Brief | Requires | Observable result |
 |---|---|---|---|

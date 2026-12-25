@@ -2,7 +2,7 @@
 
 [Roadmap](../roadmap.md) · [Native checklist](../windows-validation.md) · [Development commit f920dd2](https://github.com/MartinSandeCosta/SidebarDiagnostics/tree/f920dd2d64af640780a44e1c327e7e4593b20950)
 
-**Continue development on macOS.** Use an interactive Windows 11 VM to test the app as soon as one is available. Reserve physical machines for claims about specific equipment, display connections, power transitions and performance. A remote operator with the relevant devices can supply that evidence.
+**Historical baseline.** The investigation below predates M6 through M11. The Finnish formatting issue was fixed in M6. Use the [Windows handoff](../../WINDOWS-HANDOFF.md) for the current checkpoint and commands. The environment matrix below still separates VM checks from hardware validation.
 
 ## What was verified
 

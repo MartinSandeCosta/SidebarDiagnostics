@@ -1,6 +1,8 @@
 # Delivery plan for Windows 11
 
-**Windows 11 only, x64 first.** The [first replay milestones](#progress-record) are complete. Continue with [portable implementation](#next-mac-tasks) while arranging [Windows acceptance](windows-validation.md). [Product](../PRODUCT.md) · [First work briefs](features/README.md) · [Source review](research/baseline.md)
+**Windows 11 only, x64 first.** M0 through M11 are complete on macOS. Start [W1 on the Windows PC](../WINDOWS-HANDOFF.md) from [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e). The desktop still runs the offline replay. No native Windows check has passed yet.
+
+[Product](../PRODUCT.md) · [Initial briefs](features/README.md) · [Source review](research/baseline.md) · [Windows checklist](windows-validation.md)
 
 ## Experience to validate
 
@@ -11,7 +13,7 @@
 | Set a warning | Offer an editable example of CPU busy time at least 85% for 30 seconds. Notify once, clear after 30 seconds below 75%, wait five minutes between notifications. Make thresholds opt-in. | A 29-second burst is quiet. A steady 45-second event alerts once. Clicking the alert opens its graph with the event marked. A muted notification still leaves an in-app record. |
 | Step away or share a screen | Offer snooze, a compact view and a privacy toggle hiding addresses, PC name and hardware identifiers. Keep the existing public IP lookup [off by default](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/8893ef75ca25511c2d5431eb1741c246413017e9/SidebarDiagnostics/Monitoring.cs#L2171-L2182) and ask again after import. | Snoozing keeps graph history. No network lookup while off. Click-through mode retains a keyboard and tray route to history. |
 
-## Work through the Mac queue first
+## Initial Mac milestones
 
 Run the [disposable tool check](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md) from `develop`. Each row has an independent result that can be reviewed on Apple Silicon. Keep the tests with the implementation. Record the commit and evidence in the [progress record](#progress-record).
 
@@ -35,9 +37,9 @@ Run the [disposable tool check](https://github.com/MartinSandeCosta/SidebarDiagn
 | M4 | [4a34da6](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/4a34da65c8233d8a44f99393f2f441388c1a5ba1) compiled the WPF app and native test project for win-x64 with zero warnings. The output includes the original session file. The dependency manifest has no legacy sensor library, driver or updater. No Windows execution yet. |
 | M5 | [219a6c5](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/219a6c51581602e37b05a6a24960564938322236) passed 44 Core tests. Counter arithmetic and display geometry are pure calculations. Windows providers and shell integration are outstanding. |
 
-**First replay verified on macOS.** At [f920dd2](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/f920dd2d64af640780a44e1c327e7e4593b20950), [the verification script](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/verify-mac.sh) passed from a clean export of the development sources and fixtures on Apple Silicon. All 44 Core and 26 presentation tests passed. The Windows application and its native test project compiled without warnings or errors. The replay shows synthetic data only. This is the Windows smoke-test baseline. The [environment investigation](research/windows-requirements.md) also reproduced a warning-time formatting bug under Finnish regional settings.
+**First replay verified on macOS.** At [f920dd2](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/f920dd2d64af640780a44e1c327e7e4593b20950), [the verification script](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/verify-mac.sh) passed from a clean export of the development sources and fixtures on Apple Silicon. All 44 Core and 26 presentation tests passed. The Windows application and its native test project compiled without warnings or errors. The replay shows synthetic data only. The [environment investigation](research/windows-requirements.md) reproduced a Finnish time formatting issue that M6 fixed.
 
-## Next Mac tasks
+## Portable milestones M6 through M11
 
 Implementation lives on `develop`. A linked commit marks a verified portable milestone. The final column tracks Windows work separately.
 
@@ -48,22 +50,22 @@ Implementation lives on `develop`. A linked commit marks a verified portable mil
 | M8 [c5dff70](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/c5dff7029bb9efdf41d161d91fd613b80aa21419) | Build a read-only settings import preview and resource fallback checks. | 61 Core and 28 presentation tests passed. The preview handles missing, corrupt, oversized, unversioned and versioned inputs, preserves aliases and order, flags unknown hardware and leaves side effects off. The source bytes stayed unchanged. Tested fallback and format arguments for 231 base keys across 13 locales. | W4 tests real files, hotkeys and sign-in. |
 | M9 [8c6816f](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/8c6816ffbbe632d4879c5456fd322ae78f5cd652) | Add snooze, bounded incident retention and notification eligibility to the live session. | 68 Core and 28 presentation tests passed. Simulated 86,400 readings with duplicates. Live watches retain at most 1,024 transitions per series for 15 minutes by default. Snooze, expiration, active incidents, cooldown, independent watches and one-time eligibility passed. No OS notifications are sent. | W4 tests OS delivery and activation. |
 | M10 [871e0f9](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/871e0f94946ca54d4dacee706644bef571f512ae) | Model display selection and AppBar registration against a simulated shell. | 78 Core and 28 presentation tests passed. A fake shell exercised both edges, signed coordinates, adjusted bounds, duplicate and reentrant callbacks, display loss and return, DPI-only changes, stale restarts and cleanup on failure or close. Explorer itself is still untested. | W2 exercises Explorer in a VM, then a real display dock. |
-| M11 [8d3e0b1](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/8d3e0b10dfe0e2c08663bf1b492ca098ade59c32) | Test sensor identity and failure handling with recorded fixtures. Rehearse release staging. | 87 Core and 30 presentation tests passed. Synthetic snapshots exercise old and current CPU layouts, hybrid GPUs, mixed memory units, identity, zero, loss, staleness and denied access. Verified 407 self-contained x64 replay files and their checksums. Rejected extra fixtures, a driver file, a changed sample and a damaged app host. No license notices bundled. Real captures and redistribution review remain open. | W5 verifies devices. W6 validates a signed production candidate. |
+| M11 [8d3e0b1](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/8d3e0b10dfe0e2c08663bf1b492ca098ade59c32) | Test sensor identity and failure handling with synthetic fixtures matching historical layouts. Rehearse release staging. | 87 Core and 30 presentation tests passed. Synthetic snapshots exercise old and current CPU layouts, hybrid GPUs, mixed memory units, identity, zero, loss, staleness and denied access. Verified 407 self-contained x64 replay files and their checksums. Rejected extra fixtures, a driver file, a changed sample and a damaged app host. No license notices bundled. Real captures and redistribution review remain open. | W5 verifies devices. W6 validates a signed production candidate. |
 
-Use the [environment matrix](research/windows-requirements.md#where-to-run-each-remaining-check) for the minimum test environment. The portable pieces can be written and tested now. Windows bindings can be authored and cross-compiled here, with runtime acceptance tracked separately.
+**Final Mac verification at [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e).** A follow-up to M8 fixed malformed text in the import preview, including deferred hotkeys and parameters. Duplicate JSON keys are rejected. A clean export passed 88 Core and 30 presentation tests separately under fi-FI, ar-SA and en-US with .NET SDK 10.0.404. The x64 desktop and test project compiled with zero warnings and errors. The rehearsal rechecked 407 files. [Continue on Windows](../WINDOWS-HANDOFF.md) or consult the [environment matrix](research/windows-requirements.md#where-to-run-each-remaining-check).
 
 ## Windows 11 acceptance and integration
 
-Start W1 on an interactive Windows 11 x64 VM when available. Run it alongside the Mac queue. An Arm VM can give early feedback. Reserve hardware-specific claims for representative devices. Capture the build, account, displays and results in a copy of the [native checklist](windows-validation.md).
+Start W1 in an interactive Windows 11 x64 session on the PC or a VM. Record an emulated run separately. Reserve hardware-specific claims for representative devices. Capture the build, account, displays and results in a copy of the [native checklist](windows-validation.md).
 
 | Order | Windows milestone | Exit condition |
 |---|---|---|
 | W1 | Run the offline replay and desktop tests as a standard user | Verify text wrapping, keyboard return, actual DPI, Narrator and contrast. Recheck the incident after switching ranges. No network, elevation, startup task or settings writes. |
 | W2 | Validate the shell integration before committing to the rest of the UI | Test overlay, tray recovery, AppBar negotiation, signed screen coordinates and Explorer restart on two displays. Compare WPF and WinUI only if a reproducible framework problem blocks use. |
-| W3 | Measure everyday sensors | Wire native counters into the tested arithmetic, then compare matching time windows with Windows. Add independent sampling, cancellation and backoff. A failed adapter must leave CPU and the UI responsive. Establish GPU capability on actual machines. |
+| W3 | Measure everyday sensors | Connect native counters to the M7 runner and tested arithmetic, then compare matching time windows with Windows. Verify cancellation and backoff with real providers. A failed adapter must leave CPU and the UI responsive. Establish GPU capability on actual machines. |
 | W4 | Restore persistent preferences and notifications | Validate legacy import against real installations, conflict recovery, keyboard shortcuts, translated layouts, snooze, notification activation and Do Not Disturb. Verify rollback and sign-in choices. |
-| W5 | Validate optional coverage | Test the [hardware library candidate](research/baseline.md) without a driver first. Publish measured capabilities by device. Keep advanced sensors optional. |
-| W6 | Qualify a release candidate | Complete the checks below, including physical hardware, performance, signing, install and removal. Review the production diff and its references before promotion. |
+| W5 | Validate optional coverage | Test the [hardware library candidate](research/baseline.md) without a driver first. Compare sanitized real captures with M11 fixtures. Publish measured capabilities by device. Keep advanced sensors optional. |
+| W6 | Qualify a release candidate | Remove replay dependencies and include reviewed licenses and notices. Complete the checks below, including physical hardware, performance, signing, install and removal. Review the production diff and its references before promotion. |
 
 ## Branch and release policy
 
