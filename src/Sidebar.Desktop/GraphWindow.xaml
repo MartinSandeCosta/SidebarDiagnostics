@@ -1,0 +1,104 @@
+<Window x:Class="Sidebar.Desktop.GraphWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Sidebar.Desktop"
+        Title="{Binding Metric.Title}" ShowInTaskbar="False" WindowStartupLocation="Manual"
+        Width="612" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}"
+        FontFamily="Segoe UI Variable, Segoe UI" FontSize="14" UseLayoutRounding="True"
+        PreviewKeyDown="HandleEscape" Typography.NumeralAlignment="Tabular">
+    <Window.Resources>
+        <Style x:Key="Range" TargetType="RadioButton">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource GridLine}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Frame" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"
+                                Padding="{TemplateBinding Padding}" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Accent}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource SelectionText}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="{DynamicResource Ink}"/>
+                                <Setter TargetName="Frame" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border BorderBrush="{DynamicResource GridLine}" BorderThickness="1">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel Margin="23,18,23,20">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource CloseAction}" Foreground="{DynamicResource Ink}"
+                            AutomationProperties.Name="Close graph" Click="Dismiss"/>
+                    <TextBlock Text="{Binding Metric.Title}" TextWrapping="Wrap" FontSize="22" FontWeight="SemiBold"/>
+                </DockPanel>
+                <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource Secondary}" TextWrapping="Wrap"/>
+                <WrapPanel Margin="0,18,0,8" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Summary, TargetNullValue='No readings in this range'}" FontWeight="SemiBold"
+                               TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,6,16,6"/>
+                    <StackPanel Orientation="Horizontal" AutomationProperties.Name="History range">
+                        <RadioButton x:Name="One" Style="{StaticResource Range}" Content="1 min" Tag="1" Checked="SetRange"/>
+                        <RadioButton x:Name="Five" Style="{StaticResource Range}" Content="5 min" Tag="5" Checked="SetRange"/>
+                        <RadioButton x:Name="Fifteen" Style="{StaticResource Range}" Content="15 min" Tag="15" Checked="SetRange"/>
+                    </StackPanel>
+                </WrapPanel>
+                <TextBlock Text="{Binding Age}" Style="{StaticResource OptionalText}"/>
+                <Border x:Name="FocusFrame" BorderThickness="2" BorderBrush="Transparent" CornerRadius="4">
+                    <local:HistoryPlot x:Name="Plot" Height="214" Focusable="True" FocusVisualStyle="{x:Null}"
+                                       AutomationProperties.Name="{Binding Metric.Title}"
+                                       AutomationProperties.HelpText="Use Left, Right, Home and End to inspect readings."
+                                       GotKeyboardFocus="PlotFocused" LostKeyboardFocus="PlotBlurred"/>
+                </Border>
+                <WrapPanel Margin="0,6,0,2" TextElement.FontSize="12" TextElement.Foreground="{DynamicResource Secondary}">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
+                        <Line X2="19" Y1="1" Y2="1" VerticalAlignment="Center" Stroke="{DynamicResource Accent}" StrokeThickness="2"/>
+                        <TextBlock Text="{Binding Metric.Label}" Margin="6,0,3,0"/>
+                        <TextBlock Text="{Binding Metric.UnitText, StringFormat='({0})'}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Threshold}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <Line X2="19" Y1="1" Y2="1" VerticalAlignment="Center" StrokeDashArray="2,2"
+                              Stroke="{DynamicResource Incident}" StrokeThickness="2"/>
+                        <TextBlock Text="{Binding ThresholdLabel}" Margin="6,0,0,0"/>
+                    </StackPanel>
+                </WrapPanel>
+                <TextBlock x:Name="Inspection" MinHeight="21" Margin="0,4,0,3" TextWrapping="Wrap"
+                           Foreground="{DynamicResource Secondary}" AutomationProperties.LiveSetting="Polite"/>
+                <ItemsControl ItemsSource="{Binding Incidents}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource GridLine}" Padding="0,12,0,0" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Headline}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Duration}" Style="{StaticResource OptionalText}" Margin="0,4,0,0"
+                                               Foreground="{DynamicResource Secondary}" FontSize="13"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</Window>

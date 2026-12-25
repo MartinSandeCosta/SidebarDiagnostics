@@ -1,0 +1,127 @@
+<Window x:Class="Sidebar.Desktop.SidebarWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Sidebar.Desktop"
+        Title="Sidebar Diagnostics · Sample data" Width="180" AllowsTransparency="True"
+        Background="{DynamicResource Rail}" Foreground="{DynamicResource Reading}"
+        FontFamily="Segoe UI Variable, Segoe UI" FontSize="14" WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" UseLayoutRounding="True" Typography.NumeralAlignment="Tabular">
+    <Window.Resources>
+        <Style x:Key="GroupIcon" TargetType="Path">
+            <Setter Property="Width" Value="17"/>
+            <Setter Property="Height" Value="17"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Stroke" Value="{DynamicResource Reading}"/>
+            <Setter Property="StrokeThickness" Value="1.25"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Name}" Value="CPU">
+                    <Setter Property="Data" Value="M3 3H15V15H3Z M6 6H12V12H6Z M6 0V3 M12 0V3 M6 15V18 M12 15V18 M0 6H3 M0 12H3 M15 6H18 M15 12H18"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="RAM">
+                    <Setter Property="Data" Value="M1 3H17V13H1Z M4 6V10 M7 6V10 M10 6V10 M13 6V10 M4 13V16 M8 13V16 M12 13V16"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="GPU">
+                    <Setter Property="Data" Value="M1 3H17V14H1Z M1 14V17 M5 14V16H13V14 M3 7H6 M3 10H6 M11 5.5A3 3 0 1 1 10.99 5.5"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="Drives">
+                    <Setter Property="Data" Value="M1 10L4 3H14L17 10V15H1Z M1 10H17 M4 12.5H6 M8 12.5H10"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="Network">
+                    <Setter Property="Data" Value="M0 5Q9 -3 18 5 M3 8Q9 2 15 8 M6 11Q9 8 12 11 M8 14L9 15L10 14"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="9,8,9,12">
+        <DockPanel DockPanel.Dock="Top">
+            <Button DockPanel.Dock="Right" Style="{StaticResource CloseAction}" Foreground="{DynamicResource Reading}"
+                    AutomationProperties.Name="Close Sidebar Diagnostics" Click="CloseSidebar"/>
+            <TextBlock Text="Sample data" Foreground="{DynamicResource Label}" FontSize="12"
+                       TextWrapping="Wrap" VerticalAlignment="Center" Margin="6,0"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel>
+                <TextBlock x:Name="Error" Margin="6,18" Visibility="Collapsed" TextWrapping="Wrap"/>
+                <StackPanel x:Name="SessionView">
+                    <DockPanel Margin="6,13,6,6">
+                        <Path Width="16" Height="16" Margin="0,3,10,0" VerticalAlignment="Top"
+                              Data="M8 1A7 7 0 1 1 7.99 1 M8 4V8L11 10"
+                              Stroke="{DynamicResource Reading}" StrokeThickness="1.3"/>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Clock}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Date}" Margin="0,4,0,0" FontSize="13" Foreground="{DynamicResource Label}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding Groups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,20,0,0">
+                                    <DockPanel Margin="6,0,6,4">
+                                        <Path Style="{StaticResource GroupIcon}" Margin="0,0,9,0"/>
+                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Device}" Foreground="{DynamicResource Label}"
+                                                   TextAlignment="Right" VerticalAlignment="Center" Margin="4,0,0,0"
+                                                   FontSize="12" TextWrapping="Wrap"/>
+                                    </DockPanel>
+                                    <ItemsControl ItemsSource="{Binding Rows}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource ButtonBase}" Click="OpenMetric"
+                                                        AutomationProperties.Name="{Binding AccessibleName}">
+                                                    <StackPanel>
+                                                        <DockPanel Margin="0,0,0,4">
+                                                            <DockPanel.Style>
+                                                                <Style TargetType="DockPanel">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Warning}" Value="{x:Null}">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </DockPanel.Style>
+                                                            <Path Data="M1 11L3 9V6A4 4 0 0 1 11 6V9L13 11Z M5 13Q7 16 9 13"
+                                                                  Stroke="{DynamicResource Warning}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                                            <TextBlock Text="{Binding Warning}" TextWrapping="Wrap" FontSize="12"
+                                                                       Foreground="{DynamicResource Warning}"/>
+                                                        </DockPanel>
+                                                        <local:ReadingPanel>
+                                                            <TextBlock Text="{Binding Metric.Label}" TextWrapping="Wrap" Opacity="0.88"/>
+                                                            <TextBlock Text="{Binding Value}" TextWrapping="Wrap" FontWeight="SemiBold">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource Warning}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding Warning}" Value="{x:Null}">
+                                                                                <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                        </local:ReadingPanel>
+                                                        <TextBlock Style="{StaticResource OptionalText}" Text="{Binding Detail}" FontSize="12"/>
+                                                        <ProgressBar Value="{Binding Capacity, TargetNullValue=0}" Height="5" Margin="0,4,0,0"
+                                                                     Foreground="{DynamicResource Reading}" Background="{DynamicResource Selection}"
+                                                                     BorderThickness="0" Focusable="False">
+                                                            <ProgressBar.Style>
+                                                                <Style TargetType="ProgressBar">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Capacity}" Value="{x:Null}">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </ProgressBar.Style>
+                                                        </ProgressBar>
+                                                    </StackPanel>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

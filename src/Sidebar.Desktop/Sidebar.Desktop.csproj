@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>SidebarDiagnostics4</AssemblyName>
+    <RootNamespace>Sidebar.Desktop</RootNamespace>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sidebar.Desktop.Tests" />
+    <ProjectReference Include="../Sidebar.Presentation/Sidebar.Presentation.csproj" />
+    <Content Include="../../docs/fixtures/session.json" Link="session.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
