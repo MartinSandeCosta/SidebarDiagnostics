@@ -1,3 +1,16 @@
+# Windows 11 x64
+
+From an interactive x64 console in the checkout, run `.\dev\windows.cmd`. The first run downloads the [Microsoft .NET 10 SDK ZIP](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json) from Microsoft, checks its pinned SHA-512 before extracting, restores the three test projects from NuGet.org and runs them in Release mode. The desktop test opens real windows. The launcher then opens the offline sample.
+
+| Command | Result |
+|---|---|
+| `.\dev\windows.cmd info` | Prepare the private SDK and report its location and version |
+| `.\dev\windows.cmd verify` | Run all three suites without leaving the sample open |
+| `.\dev\windows.cmd core`, `presentation` or `desktop` | Restore and test one suite |
+| `.\dev\windows.cmd run` | Open the last built sample with no download, restore or rebuild |
+
+Use a short checkout path. The launcher uses Windows' curl, PowerShell for the hash check, and tar. It runs without elevation, an installer or a persistent PATH change. The SDK, NuGet caches, CLI home and temporary files live in `dev/.local/windows/`. Each project also creates its normal `bin/` and `obj/` directories. Close the app and test processes before deleting those generated directories to remove the environment. The [Windows handoff](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/planning/WINDOWS-HANDOFF.md) covers first checkout, expected readings and validation.
+
 # Disposable .NET environment for Apple Silicon Macs
 
 Run these commands from the repository root with Nix available. The first run needs access to Nix package sources and NuGet. No change to a user profile, shell startup file, solution, dependency manifest or CI job is required.
