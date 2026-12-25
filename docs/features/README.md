@@ -10,15 +10,16 @@ Use these briefs on [develop](https://github.com/MartinSandeCosta/SidebarDiagnos
 | 03 | [Show the original-style sidebar](03-sidebar.md) | 01 and 02 | A standard-user WPF window displays six replayed metrics in five groups. |
 | 04 | [Inspect a recent spike](04-graph.md) | 03 | Open a graph, change range, inspect the alert, dismiss and reopen with the same history. |
 
-On an Apple Silicon Mac, start with [the disposable development environment](../../dev/README.md). Tasks 00 through 02 can finish on the Mac. For 03 and 04, extract presentation logic into a portable project first. Cross-build the window and tests on the Mac. Windows 11 x64 is required for native acceptance.
+The [Mac verification](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md) is complete. Tasks 00 through 02 passed. The portable logic for 03 and 04 passed its tests. The app and native tests cross-compiled. [Windows 11 x64 acceptance](../windows-validation.md) remains open.
 
 ## How to assign a task
 
 Copy the paragraph below, substitute one path from the table and include any change in scope.
 
-    Work on develop. Read git show origin/planning:AGENTS.md and the brief at
-    origin/planning:docs/features/00-core.md. Follow its references. Verify its prerequisites first. Follow its
-    acceptance checks and stop at its boundary. Report the changed files, results,
+    Work on develop. Read the instructions and the assigned brief with
+    git show origin/planning:AGENTS.md and git show origin/planning:docs/features/00-core.md.
+    Verify prerequisites, check the existing implementation and run the acceptance
+    checks. Stay within scope. Report changed files, results,
     checks you could not run and any unresolved decision. Leave later tasks alone.
 
 For a small context window, read the brief and the linked sections first. Use the [replay contract](../fixtures/README.md) for field meanings and expected values. Load the long session file with a JSON reader in the relevant tests. There is no need to paste the 901 CPU observations or the historical investigation into a prompt.

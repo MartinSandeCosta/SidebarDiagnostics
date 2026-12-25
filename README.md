@@ -6,7 +6,9 @@ A Windows desktop sidebar for CPU, memory, graphics, network and storage reading
 
 ## Plan and development
 
-- [Check the Mac development environment](dev/README.md) before assigning work on Apple Silicon.
+[Mac milestones](docs/roadmap.md#progress-record) passed with 70 portable tests. The replay app cross-compiles. Its [Windows checks](docs/windows-validation.md) still need to run.
+
+- [Check the Mac development environment](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md) before assigning work on Apple Silicon.
 - [Start with the first work briefs](docs/features/README.md) for scope, dependencies, examples and verification.
 - [Product](PRODUCT.md) and [roadmap](docs/roadmap.md) describe the experience and release criteria.
 - [Architecture](ARCHITECTURE.md) and [design](DESIGN.md) define how the parts fit together. [View the UI studies](docs/design/README.md).

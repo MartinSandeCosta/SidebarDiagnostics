@@ -1,6 +1,6 @@
 # Delivery plan for Windows 11
 
-**Windows 11 only, x64 first.** Complete portable work on Apple Silicon before moving to native Windows verification. [Product](../PRODUCT.md) · [First work briefs](features/README.md) · [Source review](research/baseline.md)
+**Windows 11 only, x64 first.** The [Mac milestones](#progress-record) are complete. [Windows acceptance](windows-validation.md) is pending. [Product](../PRODUCT.md) · [First work briefs](features/README.md) · [Source review](research/baseline.md)
 
 ## Experience to validate
 
@@ -13,7 +13,7 @@
 
 ## Work through the Mac queue first
 
-Run the [disposable tool check](../dev/README.md) from `develop`. Each row has an independent result that can be reviewed on Apple Silicon. Keep the tests with the implementation. Record the commit and evidence in the [progress record](#progress-record).
+Run the [disposable tool check](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md) from `develop`. Each row has an independent result that can be reviewed on Apple Silicon. Keep the tests with the implementation. Record the commit and evidence in the [progress record](#progress-record).
 
 | Order | Mac milestone | Evidence before pushing to develop |
 |---|---|---|
@@ -22,13 +22,20 @@ Run the [disposable tool check](../dev/README.md) from `develop`. Each row has a
 | M2 | [Retain history](features/01-history.md) and [time alerts](features/02-alerts.md) | Run all 13 edge cases and the frozen CPU session. Replaying a short spike must never notify. Verify the three windows and independent device state. |
 | M3 | Prepare [sidebar](features/03-sidebar.md) and [graph](features/04-graph.md) presentation on plain .NET | Read the six time series once. Test all frozen values, missing data, range switching, incident text, gap handling and point inspection. Ignore expected fields at runtime. |
 | M4 | Cross-build the replay-only WPF window and graph | Compile Release XAML and desktop tests for win-x64. Inspect output for the bundled input and absence of legacy drivers and updater. Keep the [visual studies](design/README.md) as references. |
-| M5 | Exercise the portable parts of future providers and display placement | Test captured counter arithmetic, a full volume, a reset network counter, scaled widths and negative display origins with synthetic inputs. Leave native handles and shell state alone. |
+| M5 | Exercise the portable parts of future providers and display placement | Test counter arithmetic, a full volume, a reset network counter, scaled widths and negative display origins with synthetic inputs. Leave native handles and shell state alone. |
 
 ### Progress record
 
 | Milestone | Evidence |
 |---|---|
-| M0 | [b36a4e5](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/b36a4e5) passed the empty-cache Mac probe with .NET 10.0.404. |
+| M0 | [b36a4e5](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/b36a4e5efabe4b682a430a5c52b4e3435f41bba5) passed the empty-cache Mac probe with .NET 10.0.404. |
+| M1 | [5562070](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/5562070ba976ea8b6ea928149b404b12b2c043fe) passed all 13 reading and ordering tests in an isolated copy. |
+| M2 | [073a962](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/073a962c7a9edfd8f7cb7bce960f0afda752134c) passed 29 Core tests including the 13 fixture cases. The incident opens at 10:43:40, clears at 10:44:22 and survives range changes. |
+| M3 | [bacffd9](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/bacffd9c9b719454f1fb6841f34572d14c3b0fef) passed 25 presentation tests. The 1, 5 and 15 minute CPU means display as 30.4%, 36.1% and 31.1%. |
+| M4 | [4a34da6](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/4a34da65c8233d8a44f99393f2f441388c1a5ba1) compiled the WPF app and native test project for win-x64 with zero warnings. The output includes the original session file. The dependency manifest has no legacy sensor library, driver or updater. No Windows execution yet. |
+| M5 | [219a6c5](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/219a6c51581602e37b05a6a24960564938322236) passed 44 Core tests. Counter arithmetic and display geometry are pure calculations. Windows providers and shell integration are outstanding. |
+
+**Mac queue complete.** At [f920dd2](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/f920dd2d64af640780a44e1c327e7e4593b20950), [the verification script](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/verify-mac.sh) passed from a clean export of the development sources and fixtures on Apple Silicon. All 44 Core and 26 presentation tests passed. The Windows application and its native test project compiled without warnings or errors. The next step is W1 using exactly that commit. The replay shows synthetic data only.
 
 ## Windows 11 x64 work in dependency order
 
