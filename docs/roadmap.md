@@ -39,11 +39,11 @@ Run the [disposable tool check](https://github.com/MartinSandeCosta/SidebarDiagn
 
 ## Next Mac tasks
 
-The first five briefs describe the replay. Continue the following work on `develop` independently of W1. Keep the replay usable throughout. M6 is a small first assignment. M7 and M8 can proceed separately. Each row has a portable acceptance check and a later Windows check.
+Implementation lives on `develop`. A linked commit marks a verified portable milestone. The final column tracks Windows work separately.
 
-| Order | Work to do now | Mac acceptance | Later check |
+| Milestone | Scope | Mac evidence or acceptance check | Windows check |
 |---|---|---|---|
-| M6 | Make the replay use one explicit culture for times. Test live locale selection separately. | Reproduce the [Finnish case](research/windows-requirements.md#what-was-verified), then pass all presentation tests under Finnish, Arabic and US English settings. Compare the active warning and graph at the same timestamp. | W1 checks fonts, bidirectional layout and clipping. |
+| M6 [39a7bad](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/39a7badc9b26398dea52f340dbdf3911eb5d532e) | Make the replay use one explicit culture for times. Test live locale selection separately. | Reproduced Finnish separator drift on the baseline. All 28 presentation tests passed separately under fi-FI, ar-SA and en-US, including active graph and sidebar time agreement and explicit live locale selection. | W1 checks fonts, bidirectional layout and clipping. |
 | M7 | Separate the [six-stream file reader](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/f920dd2d64af640780a44e1c327e7e4593b20950/src/Sidebar.Presentation/ReplaySession.cs#L36-L73) from a session that accepts live observations. Add independent sampling with a controlled clock. | Feed partial hardware sets. Stall one provider, keep others updating, cancel pending reads, restart after a gap and reject late callbacks. Replaying the original input must give the same numbers. | W3 connects Windows providers and compares measurements. |
 | M8 | Build a read-only settings import preview and resource fallback checks. | Cover absent, corrupt, oversized and older settings. Preserve order and aliases, flag unresolved IDs, leave startup and lookups disabled, and verify byte-for-byte unchanged input. Check placeholders across all 13 legacy translations. | W4 tests real files, hotkeys and sign-in. |
 | M9 | Add snooze, bounded incident retention and notification eligibility to the live session. | The [current evaluator](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/f920dd2d64af640780a44e1c327e7e4593b20950/src/Sidebar.Core/Alerts.cs#L47-L69) retains every event for its finite replay. Simulate a day of repeated incidents. Preserve active incidents through expiry, keep history while muted, and prevent duplicate or late notifications. | W4 tests OS delivery and activation. |
