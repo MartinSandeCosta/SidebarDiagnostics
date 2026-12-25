@@ -1,0 +1,82 @@
+using System.Text.Json.Nodes;
+
+namespace Sidebar.Presentation.Tests;
+
+public sealed class DisplayTests
+{
+    private static ReplaySession Load(Action<JsonNode>? change = null)
+    {
+        var root = JsonNode.Parse(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "session.json")))!;
+        root["expectCpuWindows"] = "ignored";
+        root["expectCpuEvents"] = "ignored";
+        change?.Invoke(root);
+        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(root.ToJsonString()));
+        return ReplaySession.Load(stream);
+    }
+
+    [Theory]
+    [InlineData(180)]
+    [InlineData(240)]
+    public void Replay_has_five_groups_and_six_aligned_readings(double width)
+    {
+        var model = new SidebarModel(Load(), width);
+        Assert.Equal(width, model.Width);
+        Assert.Equal("10:45:00 AM", model.Clock);
+        Assert.Equal("12/25/2026", model.Date);
+        Assert.Equal(new[] { "CPU", "RAM", "GPU", "Drives", "Network" }, model.Groups.Select(g => g.Name));
+        var rows = model.Groups.SelectMany(g => g.Rows).ToArray();
+        Assert.Equal(new[] { "19%", "54.6%", "11%", "72%", "6.6 Mbps", "2.1 Mbps" }, rows.Select(r => r.Value));
+        Assert.All(rows, r => Assert.Null(r.Warning));
+        Assert.Equal(72, rows[3].Capacity);
+        Assert.Contains("Wi-Fi", rows[4].AccessibleName);
+    }
+
+    [Fact]
+    public void Narrow_and_wide_states_retain_zeros_status_and_complete_units()
+    {
+        var session = Load(root =>
+        {
+            var streams = root["streams"]!;
+            streams[0]!["points"] = new JsonArray();
+            streams[1]!["points"] = JsonNode.Parse("[[882000,55]]");
+            streams[2]!["points"] = JsonNode.Parse("[[900000,\"denied\"]]");
+            streams[4]!["points"] = JsonNode.Parse("[[900000,1024.5]]");
+            streams[5]!["points"] = JsonNode.Parse("[[900000,0]]");
+        });
+        var rows = new SidebarModel(session).Groups.SelectMany(g => g.Rows).ToArray();
+        Assert.Equal("Waiting", rows[0].Value);
+        Assert.Equal("Stale", rows[1].Value);
+        Assert.Equal("Last read 18 s ago", rows[1].Detail);
+        Assert.Equal("Access denied", rows[2].Value);
+        Assert.Equal("1,024.5 Mbps", rows[4].Value);
+        Assert.Equal("0 Mbps", rows[5].Value);
+        Assert.Empty(new GraphModel(session, rows[0].Metric).Plot.Segments);
+        Assert.Null(new GraphModel(session, rows[0].Metric).Summary);
+    }
+
+    [Fact]
+    public void Switching_windows_preserves_the_incident_and_reopening_resets_only_the_range()
+    {
+        var session = Load();
+        var graph = new GraphModel(session, Metric.All[0]);
+        Assert.Contains("36.1%", graph.Summary);
+        Assert.Contains("95%", graph.Summary);
+        var incident = Assert.Single(graph.Incidents);
+        Assert.Equal(820000, incident.MarkerMs);
+        Assert.Contains("42 seconds", incident.Duration);
+        var minute = graph.Range(1);
+        Assert.Contains("30.4%", minute.Summary);
+        var clipped = Assert.Single(minute.Incidents);
+        Assert.Null(clipped.MarkerMs);
+        Assert.Equal("High CPU at 10:43:40 · Cleared at 10:44:22", clipped.Headline);
+        Assert.Equal(incident, Assert.Single(minute.Range(15).Incidents));
+        Assert.Contains("31.1%", minute.Range(15).Summary);
+        var wifi = minute.Select(Metric.All[4]);
+        Assert.Equal(1, wifi.Data.Minutes);
+        Assert.Null(wifi.Threshold);
+        Assert.Empty(wifi.Incidents);
+        Assert.Contains("6.6 Mbps", wifi.Inspect(wifi.Data.Observations.Count - 1));
+        Assert.Equal(5, new GraphModel(session, Metric.All[0]).Data.Minutes);
+        Assert.Equal(2, session.Events.Count);
+    }
+}
