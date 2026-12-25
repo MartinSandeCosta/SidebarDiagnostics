@@ -1,0 +1,37 @@
+# Disposable .NET environment for Apple Silicon Macs
+
+Run these commands from the repository root with Nix available. The first run needs access to Nix package sources and NuGet. No change to a user profile, shell startup file, solution, dependency manifest or CI job is required.
+
+```sh
+./dev/mac
+./dev/mac --version
+./dev/mac nuget locals all --list
+```
+
+With no arguments, the launcher creates two disposable SDK templates. It runs one xUnit test on macOS, builds a WPF control for the planned Windows 11 SDK target and checks for compiled XAML. It removes both temporary projects on exit. This checks the tools only. It works before task 00.
+
+With arguments, the launcher forwards them to `dotnet`. Each command is independent. A new agent does not need to inherit an interactive shell. In a separate worktree, start from `develop` for sources and fixtures. Read briefs with `git show origin/planning:docs/features/README.md`. A clean checkout of `main` contains the production version.
+
+## What an agent can verify
+
+| Tasks | Apple Silicon Mac | Windows 11 x64 |
+|---|---|---|
+| 00 through 02 | Build and run all Core tests | Repeat before release |
+| 03 and 04 | Compile WPF, XAML and desktop tests | Run the desktop tests and UI, verify focus, layout, Narrator and scaling |
+| Later platform work | Test platform-independent logic with recorded inputs | Check live providers, AppBar, Explorer restart, tray and packaging |
+
+After the corresponding [briefs](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/planning/docs/features/README.md) create each project, use these commands on the Mac.
+
+```sh
+./dev/mac test tests/Sidebar.Core.Tests/Sidebar.Core.Tests.csproj -c Release
+./dev/mac build src/Sidebar.Desktop/Sidebar.Desktop.csproj -c Release -r win-x64 -p:EnableWindowsTargeting=true
+./dev/mac build tests/Sidebar.Desktop.Tests/Sidebar.Desktop.Tests.csproj -c Release -r win-x64 -p:EnableWindowsTargeting=true
+```
+
+Use the planned target framework in the desktop project before restore. Pass [EnableWindowsTargeting](https://learn.microsoft.com/en-us/dotnet/core/tools/sdk-errors/netsdk1100) only on the Mac command line. [WPF runs on Windows](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/). Leave [native checks](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/planning/docs/windows-validation.md) pending until they run there. Keep the legacy solution outside these commands.
+
+## Storage and cleanup
+
+- The launcher uses [nix shell](https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-shell.html) with a pinned Nixpkgs revision providing .NET SDK 10.0.404. Nix can reuse its shared store. Unreferenced store paths are eligible for [garbage collection](https://nix.dev/manual/nix/stable/package-management/garbage-collection) when it runs. There is no project retention timer.
+- The .NET home, CLI state, NuGet caches and temporary projects live under the ignored `dev/.local/` in this checkout. Only public packages are needed for the tool check. Keep credentials out of the disposable home.
+- After commands finish, delete `dev/.local/` to discard the environment. The next invocation recreates it. No profile removal or global cleanup is needed. Future real project builds can also produce their normal `bin/` and `obj/` directories next to the projects.

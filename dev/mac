@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Run only the requested .NET command in a disposable, checkout-local environment.
+set -euo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd -P)
+local_home="$here/.local/home"
+sdk='github:NixOS/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884#dotnetCorePackages.sdk_10_0'
+mkdir -p "$local_home/tmp"
+
+if [[ $# == 0 ]]; then
+  set -- bash "$here/check-mac.sh"
+else
+  set -- dotnet "$@"
+fi
+
+# Keep Nix on its regular store. Scope the scratch home to the child process.
+exec nix shell "$sdk" --command env \
+  HOME="$local_home" TMPDIR="$local_home/tmp" \
+  XDG_DATA_HOME="$local_home/.local/share" XDG_CACHE_HOME="$local_home/.cache" \
+  XDG_CONFIG_HOME="$local_home/.config" XDG_STATE_HOME="$local_home/.local/state" \
+  DOTNET_CLI_HOME="$local_home" DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  DOTNET_GENERATE_ASPNET_CERTIFICATE=false DOTNET_NOLOGO=1 \
+  NUGET_PACKAGES="$local_home/packages" NUGET_SCRATCH="$local_home/tmp/NuGetScratch" \
+  NUGET_HTTP_CACHE_PATH="$local_home/.local/share/NuGet/http-cache" \
+  NUGET_PLUGINS_CACHE_PATH="$local_home/.local/share/NuGet/plugins-cache" \
+  "$@"
