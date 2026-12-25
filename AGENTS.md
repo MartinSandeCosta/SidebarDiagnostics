@@ -10,7 +10,7 @@
 
 - Use Nix for host tool installation. Preserve repository package management, bootstrap scripts, dependency workflows and CI unless the user specifically requests a migration. Never change CI to compensate for a local limitation.
 - On Apple Silicon macOS, run `./dev/mac` from the root to verify tools. In the briefs, replace the leading `dotnet` with `./dev/mac` for Core commands. Run `./dev/verify-mac.sh` on develop for the full check. See the [Mac guide](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md). Keep CLI state in `dev/.local/`. Do not install tools into the user's Nix profile. Leave native Windows checks pending on macOS.
-- For a quick Core check run `dotnet test tests/Sidebar.Core.Tests/Sidebar.Core.Tests.csproj -c Release` from the root with the .NET 10 SDK. Each desktop brief adds Windows checks.
+- On Windows 11 x64, follow the [handoff](WINDOWS-HANDOFF.md). Use `.\dev\windows.cmd` on develop for the full check and interactive sample, `.\dev\windows.cmd verify` for the suites or `.\dev\windows.cmd core` for a quick check. Use this checkout-local SDK for new tasks. Keep the environment inside the repository. Never install tools into the Windows profile or machine or change persistent policies. Ask only if a genuine blocker requires an exception.
 - For UI work, use Impeccable when available and compare the rendered result with the [visual references](docs/design/README.md). Verify the actual Windows surface. A source scan cannot establish layout or keyboard behavior.
 - Keep the new app independent of the legacy updater, startup task, settings writes and driver binaries. Leave Windows protections enabled.
 

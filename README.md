@@ -6,7 +6,7 @@ A Windows desktop sidebar for CPU, memory, graphics, network and storage reading
 
 ## Plan and development
 
-**[Start here on Windows 11](WINDOWS-HANDOFF.md).** The Mac milestones through M11 are complete. At [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e), 118 portable tests passed and the WPF app cross-compiled. W1 starts with the [native checklist](docs/windows-validation.md) and the existing offline replay. See [which tests need real devices](docs/research/windows-requirements.md).
+**[Start here on Windows 11](WINDOWS-HANDOFF.md).** The Mac milestones through M11 are complete. At [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e), 118 portable tests passed and the WPF app cross-compiled. The [Windows handoff](WINDOWS-HANDOFF.md) now includes first checkout and a local SDK launcher. W1 starts with the [native checklist](docs/windows-validation.md) and the existing offline replay. See [which tests need real devices](docs/research/windows-requirements.md).
 
 - [Check the Mac development environment](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/README.md) before assigning work on Apple Silicon.
 - [Initial work briefs](docs/features/README.md) describe how the replay was built and tested.

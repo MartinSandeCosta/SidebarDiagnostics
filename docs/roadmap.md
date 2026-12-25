@@ -1,6 +1,6 @@
 # Delivery plan for Windows 11
 
-**Windows 11 only, x64 first.** M0 through M11 are complete on macOS. Start [W1 on the Windows PC](../WINDOWS-HANDOFF.md) from [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e). The desktop still runs the offline replay. No native Windows check has passed yet.
+**Windows 11 only, x64 first.** M0 through M11 are complete on macOS. Start [W1 on the Windows PC](../WINDOWS-HANDOFF.md) from [45ecb6f](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/45ecb6f272fb1251e3126ae42910e68c1a046c16). The desktop still runs the offline replay. No native Windows check has passed yet.
 
 [Product](../PRODUCT.md) · [Initial briefs](features/README.md) · [Source review](research/baseline.md) · [Windows checklist](windows-validation.md)
 
@@ -55,6 +55,8 @@ Implementation lives on `develop`. A linked commit marks a verified portable mil
 **Final Mac verification at [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e).** A follow-up to M8 fixed malformed text in the import preview, including deferred hotkeys and parameters. Duplicate JSON keys are rejected. A clean export passed 88 Core and 30 presentation tests separately under fi-FI, ar-SA and en-US with .NET SDK 10.0.404. The x64 desktop and test project compiled with zero warnings and errors. The rehearsal rechecked 407 files. [Continue on Windows](../WINDOWS-HANDOFF.md) or consult the [environment matrix](research/windows-requirements.md#where-to-run-each-remaining-check).
 
 ## Windows 11 acceptance and integration
+
+**Windows bootstrap ready for its first native run.** The [launcher](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/windows.cmd) keeps the SDK, NuGet caches, CLI state and temporary files under `dev/.local/windows/`. Verified the official 10.0.405 SDK ZIP against its SHA-512 and extracted the pinned GitHub source archive on macOS. W1 still needs to exercise the launcher, the desktop test and the interactive sample on Windows.
 
 Start W1 in an interactive Windows 11 x64 session on the PC or a VM. Record an emulated run separately. Reserve hardware-specific claims for representative devices. Capture the build, account, displays and results in a copy of the [native checklist](windows-validation.md).
 

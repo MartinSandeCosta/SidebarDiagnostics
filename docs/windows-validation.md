@@ -8,16 +8,13 @@ Record the OS architecture, app architecture, VM or physical device, and whether
 
 ## Start in a Windows 11 x64 desktop session
 
-Use a clean checkout of [the verified development commit](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e), a standard desktop session and a .NET 10 SDK. Run from the repository root. Allow network access for the initial restore. After restore, use an offline session for manual replay if possible. Record the results against the actual commit and OS build.
+Start with the [automatic Windows setup](../WINDOWS-HANDOFF.md) from [45ecb6f](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/45ecb6f272fb1251e3126ae42910e68c1a046c16). Use a non-elevated interactive x64 console. Run the following in the development checkout. The command prepares a local SDK, restores packages, runs the three suites and opens the replay. Run `.\dev\windows.cmd info` to capture tool versions.
 
 ```powershell
-git rev-parse HEAD
-dotnet --version
-dotnet test tests/Sidebar.Core.Tests/Sidebar.Core.Tests.csproj -c Release
-dotnet test tests/Sidebar.Presentation.Tests/Sidebar.Presentation.Tests.csproj -c Release
-dotnet test tests/Sidebar.Desktop.Tests/Sidebar.Desktop.Tests.csproj -c Release
-dotnet run --project src/Sidebar.Desktop/Sidebar.Desktop.csproj -c Release --no-restore
+.\dev\windows.cmd
 ```
+
+Record the actual revision, the OS build and the connectivity used. The offline replay can be reopened without restore via `.\dev\windows.cmd run`. Keep all tool state in the repository. Do not install system tools, change policies or disconnect a remote console.
 
 Expect 88 Core and 30 presentation tests at the checkpoint. The single desktop test opens real WPF windows. Verify both the automated result and manual interaction. Record a failure before changing any expected value. Compare with [the static references](design/README.md).
 

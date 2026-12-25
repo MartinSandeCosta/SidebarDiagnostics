@@ -1,43 +1,63 @@
-# Continue Sidebar Diagnostics on Windows 11
+# Windows 11 handoff for Sidebar Diagnostics
 
-**Next milestone is W1.** Run the existing sample in an interactive Windows 11 x64 session as a standard user. Record what works and fix reproducible failures before adding native features. All Windows checks are open. The app displays a fixed 15-minute recording made from synthetic data.
+**Start here when the user asks to continue from this link.** Take the session through W1. Work in the user's Windows workspace, obtain the source, run the launcher, verify the sample and record evidence. Do the setup yourself. Follow the user's current scope and permissions. If a browser cannot display this file, [open its raw text](https://raw.githubusercontent.com/MartinSandeCosta/SidebarDiagnostics/planning/WINDOWS-HANDOFF.md).
 
-[Development checkpoint d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e) · [Roadmap](docs/roadmap.md) · [Windows checklist](docs/windows-validation.md) · [Architecture](ARCHITECTURE.md)
+Use an interactive, non-elevated Windows 11 x64 console. Everything added for development belongs inside the repository folder. Allow the local SDK ZIP, source and public package downloads. No machine or user-wide installs, persistent environment changes, execution-policy changes, elevated tasks, services, drivers, startup entries or security changes. If a local approach fails, diagnose it first. Ask only when access, a necessary decision or an action outside this scope is genuinely required. Explain the specific blocker and the smallest change needed before taking such an action.
 
-## Open the right checkout
+[Windows checkpoint 45ecb6f](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/45ecb6f272fb1251e3126ae42910e68c1a046c16) · [Project instructions](AGENTS.md) · [Roadmap](docs/roadmap.md) · [Windows checklist](docs/windows-validation.md) · [Architecture](ARCHITECTURE.md)
 
-For a fresh checkout, use PowerShell in a development directory.
+## 1. Get the working copy
 
-```powershell
-git clone --branch develop https://github.com/MartinSandeCosta/SidebarDiagnostics.git
-Set-Location SidebarDiagnostics
-```
+The public fork is `https://github.com/MartinSandeCosta/SidebarDiagnostics.git`. Work on `develop`. Read the [project instructions](AGENTS.md) from `planning`. The root solution and original `SidebarDiagnostics/` directory belong to 3.6.3. Leave any installed version and settings alone.
 
-For an existing checkout, check `git status --short --branch` and preserve local work. From a clean checkout use `git fetch origin --prune`, `git switch develop` and `git pull --ff-only origin develop`. Confirm that `origin` is the MartinSandeCosta fork.
+- **Existing checkout**. Inspect the current folder and its parent repository before cloning. Check `git remote get-url origin` and `git status --short --branch`. In a clean checkout of this fork, use `git fetch origin --prune`, `git switch develop` and `git pull --ff-only origin develop`. Preserve unsaved work. Use an isolated checkout if needed. Record `git rev-parse HEAD` and review changes since the checkpoint before running a newer launcher.
+- **Fresh workspace**. Run the following in PowerShell from a writable development directory with a short path. The destination must be new. The block chooses installed Git when available and otherwise retrieves a pinned source archive using built-in Windows tools. It leaves the shell at the repository root.
 
 ```powershell
-git status --short --branch
-git rev-parse HEAD
-git show origin/planning:AGENTS.md
-git show origin/planning:WINDOWS-HANDOFF.md
-dotnet --info
-dotnet --list-runtimes
+$checkpoint = '45ecb6f272fb1251e3126ae42910e68c1a046c16'
+$destination = Join-Path (Get-Location) 'SidebarDiagnostics'
+if (Test-Path -LiteralPath $destination) { throw 'Inspect the existing directory before continuing.' }
+if (Get-Command git.exe -CommandType Application -ErrorAction SilentlyContinue) {
+    git.exe clone --branch develop https://github.com/MartinSandeCosta/SidebarDiagnostics.git $destination
+    if ($LASTEXITCODE -ne 0) { throw 'Clone failed. Inspect the error before continuing.' }
+    Set-Location -LiteralPath $destination
+    git.exe rev-parse HEAD
+} else {
+    $scratch = Join-Path $destination 'dev\.local\windows'
+    New-Item -ItemType Directory -Path $scratch -Force -ErrorAction Stop | Out-Null
+    $archive = Join-Path $scratch 'source.zip'
+    $url = "https://codeload.github.com/MartinSandeCosta/SidebarDiagnostics/zip/$checkpoint"
+    & "$env:SystemRoot\System32\curl.exe" -q --fail --location --proto '=https' --proto-redir '=https' --retry 2 --output $archive $url
+    if ($LASTEXITCODE -ne 0) { throw 'Source download failed.' }
+    & "$env:SystemRoot\System32\tar.exe" -xf $archive --strip-components 1 -C $destination
+    if ($LASTEXITCODE -ne 0) { throw 'Source extraction failed.' }
+    Set-Location -LiteralPath $destination
+    $hash = (Get-FileHash -LiteralPath '.\dev\windows.cmd' -Algorithm SHA256).Hash
+    if ($hash -ne '2dcbe584eabc28122d17e0981d453f0b09750276c8b9a08b9bc44df9116df911') { throw 'Unexpected launcher content.' }
+    Remove-Item -LiteralPath $archive
+    Set-Content -LiteralPath (Join-Path $scratch 'source-commit.txt') -Value $checkpoint
+}
 ```
 
-The baseline is `d21201b9a02562c0b3262810dbd9d18261e4f99e`. If the branch has advanced, inspect later changes and record the actual commit. Use the x64 .NET 10 SDK with Microsoft.WindowsDesktop.App 10. Run commands against the individual projects. The root solution and original `SidebarDiagnostics/` directory belong to 3.6.3. Leave any installed version and its settings alone.
+The ZIP works without Git for builds and tests. On a later visit reuse the extracted folder and its `dev\.local\windows\source-commit.txt`. Use an existing authorized GitHub connection for repository updates if Git is unavailable. If pushing is blocked, retain the edits and record the pending files locally. Do not copy tokens into the checkout.
 
-## First Windows session
+## 2. Run W1 automatically
 
-1. Allow package restore, then run each command from the development checkout. Stop at a failed command and capture the error. The desktop test opens real WPF windows on an STA thread.
-2. Use [the validation record](docs/windows-validation.md) to record OS build, architecture, console, scale, locale and results. A single interactive PC is enough to start. An interactive x64 VM also works for W1.
-3. After restore, launch the sample offline for the manual checks. Leave security features enabled. A remote session may need to stay connected. Record the network condition actually tested.
+In the chosen working copy, execute this one command in a terminal that can stay open while you inspect the app.
 
 ```powershell
-dotnet test tests/Sidebar.Core.Tests/Sidebar.Core.Tests.csproj -c Release
-dotnet test tests/Sidebar.Presentation.Tests/Sidebar.Presentation.Tests.csproj -c Release
-dotnet test tests/Sidebar.Desktop.Tests/Sidebar.Desktop.Tests.csproj -c Release
-dotnet run --project src/Sidebar.Desktop/Sidebar.Desktop.csproj -c Release --no-restore
+.\dev\windows.cmd
 ```
+
+[The launcher](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/windows.cmd) downloads the portable Windows x64 SDK 10.0.405 from Microsoft on first use, verifies the pinned SHA-512 before extracting, restores from NuGet.org and tests Core, Presentation and Desktop in order. If all pass it opens the offline sample. The desktop test briefly opens real WPF windows. The final process stays alive until the sidebar closes. Do not launch a second copy while inspecting it.
+
+- Use `.\dev\windows.cmd info` for SDK path and runtime details. Use `.\dev\windows.cmd verify` for only the three suites. Repeat a single suite with `core`, `presentation` or `desktop`. Use `.\dev\windows.cmd run` for a second launch with no network restore or build. Keep the network configuration unchanged and report the connectivity actually observed.
+- Stop at the first failing step, preserve its output in `dev\.local\windows\` and diagnose it. A checksum mismatch requires a fresh verified download. Never skip verification. A path-length failure calls for a shorter checkout path. Fix reproducible application failures on `develop` and rerun the affected tests before repeating the combined checks.
+- Use [the validation record](docs/windows-validation.md) to record the exact commit, OS build, architecture, console, scale, locale and results. Inspect the rendered app and keyboard behavior when desktop access is available. Leave inaccessible manual checks pending. Ask for user observation only where the environment cannot provide it. Advance to W2 once W1 is accepted and the requested scope includes further implementation.
+
+## 3. Compare the replay
+
+The desktop still uses a frozen synthetic session. No Windows run has been verified at this handoff.
 
 | Check | Expected at the checkpoint |
 |---|---|
@@ -50,7 +70,7 @@ If the sample is missing, compare `session.json` beside the executable with `doc
 
 ## What the Mac verified
 
-A clean export of the checkpoint passed all 118 portable tests in Finnish, Arabic and US English environments on Apple Silicon with SDK 10.0.404. The x64 WPF application, XAML resources and desktop test project compiled with zero warnings and errors. The [.NET rehearsal](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/rehearse-release.sh) checked 407 files. Native execution, UI behavior and hardware still need Windows evidence.
+A clean export of [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e) passed all 118 portable tests in Finnish, Arabic and US English environments on Apple Silicon with SDK 10.0.404. The x64 WPF application, XAML resources and desktop test project compiled with zero warnings and errors. The [.NET rehearsal](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/rehearse-release.sh) checked 407 files. The subsequent Windows bootstrap commit changed only files under `dev/`. On the Mac the [Microsoft archive](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json) matched the pin, contained the desktop runtime and SDK, and passed ZIP integrity checks. The pinned GitHub ZIP extracted with the expected launcher checksum. Running the launcher, UI and hardware still needs Windows evidence.
 
 | Existing implementation on `develop` | Where to continue |
 |---|---|
@@ -71,6 +91,10 @@ A clean export of the checkpoint passed all 118 portable tests in Finnish, Arabi
 ## Working agreement
 
 - Preserve the original narrow, readable hardware groups, clock, quick graphs and optional alerts. Use Impeccable with [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md) and the [reference studies](docs/design/README.md) for UI changes. Evaluate the rendered WPF surface.
-- Push verified implementation milestones to `develop`. Keep documentation, task context, validation results and roadmap updates on `planning`. On a fresh clone, `git worktree add --track -b planning ../SidebarDiagnostics-planning origin/planning` opens a separate planning tree. If a local planning branch already exists, reuse it. Keep raw logs, binaries and personal identifiers out of the repository.
+- Push verified implementation milestones to `develop`. Keep documentation, task context, validation results and roadmap updates on `planning`. For a separate planning checkout, use `git worktree add --detach dev/.local/plan origin/planning` inside the repository. Commit the evidence there, push it with `git -C dev/.local/plan push origin HEAD:planning` from the development root and remove the clean worktree with `git worktree remove dev/.local/plan` after verifying the push. Keep raw logs, binaries and personal identifiers out of the repository.
 - Keep `main` production-only. Public releases go through [this fork's GitHub Releases](https://github.com/MartinSandeCosta/SidebarDiagnostics/releases), starting with a reviewed portable x64 ZIP and manual updates. Leave CI unchanged unless a migration is requested.
 - For delegated work, use the smallest capable model, give each worker one bounded change and run the combined tests before pushing. End each session by updating this checkpoint, the roadmap and the first outstanding Windows action.
+
+## Remove the Windows environment
+
+Close the sample and any running test processes. After preserving outstanding changes and removing any temporary Git worktree, delete only `dev/.local/windows/` and the generated `bin/` and `obj/` subdirectories of the six modern projects under `src/` and `tests/`. No system uninstall or profile edit is needed. Leave the legacy project and any existing installation alone.
