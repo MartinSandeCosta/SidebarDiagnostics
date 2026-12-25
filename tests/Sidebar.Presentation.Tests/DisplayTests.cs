@@ -79,4 +79,22 @@ public sealed class DisplayTests
         Assert.Equal(5, new GraphModel(session, Metric.All[0]).Data.Minutes);
         Assert.Equal(2, session.Events.Count);
     }
+
+    [Fact]
+    public void Active_incident_and_missing_observation_are_both_inspectable()
+    {
+        var session = Load(root =>
+        {
+            root["streams"]![0]!["points"] = JsonNode.Parse("""[[895000,90],[896000,91],[897000,93],[898000,"missing"],[900000,95]]""");
+            root["watch"]!["openForMs"] = 2000;
+        });
+        var row = new SidebarModel(session).Groups[0].Rows[0];
+        Assert.Equal("High CPU since 10:44:57", row.Warning);
+        var graph = new GraphModel(session, row.Metric);
+        Assert.Equal("High CPU at 10:44:57 · Active", Assert.Single(graph.Incidents).Headline);
+        Assert.Equal(2, graph.Plot.Segments.Count);
+        Assert.Equal(3, graph.Plot.HitTest(graph.Plot.XAt(898000)));
+        Assert.Contains("No reading", graph.Inspect(3));
+        Assert.Null(graph.Plot.HitTest(graph.Plot.XAt(899000)));
+    }
 }

@@ -12,18 +12,23 @@ With no arguments, the launcher creates two disposable SDK templates. It runs on
 
 With arguments, the launcher forwards them to `dotnet`. Each command is independent. A new agent does not need to inherit an interactive shell. In a separate worktree, start from `develop` for sources and fixtures. Read briefs with `git show origin/planning:docs/features/README.md`. A clean checkout of `main` contains the production version.
 
+## Verify a development milestone
+
+Run `./dev/verify-mac.sh` for the two portable test suites and the Windows x64 cross-build. The script checks the compiled XAML, compares the bundled sample session against its source and inspects the dependency manifest. It never launches a Windows executable. To review progress and native acceptance criteria, read the [roadmap](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/planning/docs/roadmap.md).
+
 ## What an agent can verify
 
 | Tasks | Apple Silicon Mac | Windows 11 x64 |
 |---|---|---|
 | 00 through 02 | Build and run all Core tests | Repeat before release |
-| 03 and 04 | Compile WPF, XAML and desktop tests | Run the desktop tests and UI, verify focus, layout, Narrator and scaling |
+| 03 and 04 | Run presentation tests and compile WPF, XAML and desktop tests | Run the desktop tests and UI, verify focus, layout, Narrator and scaling |
 | Later platform work | Test platform-independent logic with recorded inputs | Check live providers, AppBar, Explorer restart, tray and packaging |
 
-After the corresponding [briefs](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/planning/docs/features/README.md) create each project, use these commands on the Mac.
+Use these commands to repeat an individual check.
 
 ```sh
 ./dev/mac test tests/Sidebar.Core.Tests/Sidebar.Core.Tests.csproj -c Release
+./dev/mac test tests/Sidebar.Presentation.Tests/Sidebar.Presentation.Tests.csproj -c Release
 ./dev/mac build src/Sidebar.Desktop/Sidebar.Desktop.csproj -c Release -r win-x64 -p:EnableWindowsTargeting=true
 ./dev/mac build tests/Sidebar.Desktop.Tests/Sidebar.Desktop.Tests.csproj -c Release -r win-x64 -p:EnableWindowsTargeting=true
 ```
