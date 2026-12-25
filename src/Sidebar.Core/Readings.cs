@@ -1,6 +1,6 @@
 namespace Sidebar.Core;
 
-public enum ReadingUnit { Percent, Mbps }
+public enum ReadingUnit { Percent, Mbps, Megabytes, Gigabytes }
 public enum ReadingStatus { Ok, Missing, Unavailable, Denied }
 
 public sealed record SeriesDescription
@@ -54,7 +54,7 @@ public sealed record Reading
     private static bool InRange(ReadingUnit unit, double value) => unit switch
     {
         ReadingUnit.Percent => value is >= 0 and <= 100,
-        ReadingUnit.Mbps => value >= 0,
+        ReadingUnit.Mbps or ReadingUnit.Megabytes or ReadingUnit.Gigabytes => value >= 0,
         _ => false
     };
 }

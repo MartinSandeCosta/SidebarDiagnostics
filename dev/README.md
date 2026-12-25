@@ -35,6 +35,12 @@ Use these commands to repeat an individual check.
 
 Use the planned target framework in the desktop project before restore. Pass [EnableWindowsTargeting](https://learn.microsoft.com/en-us/dotnet/core/tools/sdk-errors/netsdk1100) only on the Mac command line. [WPF runs on Windows](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/). Leave [native checks](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/planning/docs/windows-validation.md) pending until they run there. Keep the legacy solution outside these commands.
 
+## Rehearse the Windows x64 replay
+
+Run `./dev/rehearse-release.sh` from the root with Nix and Python 3.9 or newer. It stages a self-contained win-x64 replay locally, verifies the app, runtime and WPF machine types, compares `session.json` byte for byte, and checks for test fixtures, driver and updater artifacts. The app still needs its sample file.
+
+After a successful run, `dev/.local/m11-file-list.txt`, `m11-checksums.sha256` and `m11-license-inventory.txt` describe the temporary output. The script removes the binaries on exit. The inventory distinguishes bundled notices from license metadata in the exact restored packages. Review redistribution terms and supply notices, matching source and signatures separately before any public build. This command never uploads a release.
+
 ## Storage and cleanup
 
 - The launcher uses [nix shell](https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-shell.html) with a pinned Nixpkgs revision providing .NET SDK 10.0.404. Nix can reuse its shared store. Unreferenced store paths are eligible for [garbage collection](https://nix.dev/manual/nix/stable/package-management/garbage-collection) when it runs. There is no project retention timer.

@@ -15,10 +15,17 @@ public sealed record Metric(string Id, string Group, string Device, string Label
         new("net.wifi.up", "Network", "Wi-Fi", "Upload", "Wi-Fi upload", ReadingUnit.Mbps)
     ]);
 
-    public string UnitText => Unit == ReadingUnit.Percent ? "%" : "Mbps";
+    public string UnitText => Unit switch
+    {
+        ReadingUnit.Percent => "%",
+        ReadingUnit.Mbps => "Mbps",
+        ReadingUnit.Megabytes => "MB",
+        ReadingUnit.Gigabytes => "GB",
+        _ => throw new ArgumentOutOfRangeException(nameof(Unit))
+    };
 
     public string Format(double value) => Math.Round(value, 1, MidpointRounding.ToEven)
-        .ToString("#,0.#", CultureInfo.GetCultureInfo("en-US")) + (Unit == ReadingUnit.Percent ? "%" : " Mbps");
+        .ToString("#,0.#", CultureInfo.GetCultureInfo("en-US")) + (Unit == ReadingUnit.Percent ? "%" : " " + UnitText);
 
     public string Describe(HistorySnapshot snapshot) => snapshot.Status switch
     {
@@ -40,7 +47,14 @@ public sealed record MetricRow(Metric Metric, string Value, string? Detail, doub
     public string AccessibleName => string.Join(", ", new[]
     {
         Metric.Group, Metric.Device, Metric.Label, Value, Detail, Warning,
-        Metric.Unit == ReadingUnit.Percent ? "percent" : "megabits per second"
+        Metric.Unit switch
+        {
+            ReadingUnit.Percent => "percent",
+            ReadingUnit.Mbps => "megabits per second",
+            ReadingUnit.Megabytes => "megabytes",
+            ReadingUnit.Gigabytes => "gigabytes",
+            _ => throw new ArgumentOutOfRangeException(nameof(Metric.Unit))
+        }
     }.Where(part => !string.IsNullOrEmpty(part)));
 }
 

@@ -1,3 +1,4 @@
+using Sidebar.Core;
 using System.Text.Json.Nodes;
 
 namespace Sidebar.Presentation.Tests;
@@ -96,5 +97,20 @@ public sealed class DisplayTests
         Assert.Equal(3, graph.Plot.HitTest(graph.Plot.XAt(898000)));
         Assert.Contains("No reading", graph.Inspect(3));
         Assert.Null(graph.Plot.HitTest(graph.Plot.XAt(899000)));
+    }
+
+    [Theory]
+    [InlineData(ReadingUnit.Megabytes, "MB", "megabytes")]
+    [InlineData(ReadingUnit.Gigabytes, "GB", "gigabytes")]
+    public void Device_memory_keeps_its_units_and_uses_a_numeric_graph_scale(ReadingUnit unit, string label, string spoken)
+    {
+        var metric = new Metric("gpu.memory", "GPU", "", "Memory", "GPU memory", unit);
+        var row = new MetricRow(metric, metric.Format(512), null, null, null);
+        Assert.Equal($"512 {label}", row.Value);
+        Assert.Contains(spoken, row.AccessibleName);
+        var series = new SeriesDescription(metric.Id, unit, 1000);
+        var history = new SeriesHistory(series);
+        history.Append(Reading.Normalize(series, 0, 512));
+        Assert.Equal(512, new PlotData(history.Snapshot(0, 1)).Maximum);
     }
 }

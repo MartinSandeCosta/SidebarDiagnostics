@@ -1,0 +1,56 @@
+{
+  "description": "Synthetic sensor snapshots shaped after old and 0.9.6 LibreHardwareMonitor layouts. No physical device reports.",
+  "cases": [
+    {
+      "name": "old-cpu",
+      "devices": [
+        {"id":"cpu/0","kind":"Cpu","sensors":[
+          {"id":"load/0","name":"CPU Total","type":"Load","value":35},
+          {"id":"load/1","name":"CPU Core #1 Thread #1","type":"Load","value":10},
+          {"id":"load/2","name":"CPU Core #1 Thread #2","type":"Load","value":20}
+        ]}
+      ]
+    },
+    {
+      "name": "current-hybrid",
+      "devices": [
+        {"id":"cpu/0","kind":"Cpu","sensors":[
+          {"id":"load/0","name":"CPU Total","type":"Load","value":35},
+          {"id":"load/1","name":"CPU Core Max","type":"Load","value":90},
+          {"id":"load/2","name":"CPU Core #1 Thread #1","type":"Load","value":10},
+          {"id":"load/3","name":"CPU Core #1 Thread #2","type":"Load","value":20},
+          {"id":"load/4","name":"CPU Core #2","type":"Load","value":30},
+          {"id":"load/5","name":"CPU Core #3","type":"Load","value":40}
+        ]},
+        {"id":"intel/0","kind":"IntelGpu","sensors":[
+          {"id":"load/0","name":"GPU Core","type":"Load","value":15},
+          {"id":"smallData/0","name":"D3D Dedicated Memory Used","type":"SmallData","value":256},
+          {"id":"smallData/1","name":"D3D Dedicated Memory Total","type":"SmallData","value":1024},
+          {"id":"smallData/2","name":"D3D Shared Memory Used","type":"SmallData","value":512}
+        ]},
+        {"id":"nvidia/0","kind":"NvidiaGpu","sensors":[
+          {"id":"load/0","name":"GPU Core","type":"Load","value":60},
+          {"id":"data/0","name":"GPU Memory Used","type":"Data","value":2},
+          {"id":"smallData/1","name":"GPU Memory Total","type":"SmallData","value":8192}
+        ]},
+        {"id":"nvidia/1","kind":"NvidiaGpu","sensors":[
+          {"id":"load/0","name":"GPU Core","type":"Load","value":25}
+        ]}
+      ]
+    },
+    {
+      "name": "failures",
+      "devices": [
+        {"id":"intel/0","kind":"IntelGpu","sensors":[
+          {"id":"load/0","name":"GPU Core","type":"Load","value":0},
+          {"id":"smallData/0","name":"GPU Memory Used","type":"SmallData","value":0},
+          {"id":"smallData/1","name":"GPU Memory Total","type":"SmallData","value":0}
+        ]},
+        {"id":"cpu/0","kind":"Cpu","sensors":[
+          {"id":"load/0","name":"CPU Total","type":"Load","value":null,"status":"Denied"},
+          {"id":"load/1","name":"CPU Core #1","type":"Load","value":null}
+        ]}
+      ]
+    }
+  ]
+}
