@@ -107,4 +107,27 @@ public class SettingsImportTests
         Assert.Equal(ImportStatus.Corrupt, SettingsImport.Parse("""{"Hotkeys":4}"""u8.ToArray()).Status);
         Assert.Empty(SettingsImport.Parse("""{"MonitorConfig":null}"""u8.ToArray()).Groups);
     }
+
+    [Fact]
+    public void Invalid_text_in_keys_values_or_deferred_json_returns_a_safe_corrupt_preview()
+    {
+        byte[][] inputs =
+        [
+            """{"Culture":"\uDEAD"}"""u8.ToArray(),
+            """{"Hotkeys":[{"Name":"\uD800"}]}"""u8.ToArray(),
+            """{"MonitorConfig":[{"Params":[{"Key":4,"Value":{"\uDC00":1}}]}]}"""u8.ToArray(),
+            [.. "{\"Culture\":\""u8, 0xff, .. "\"}"u8],
+            """{"SidebarWidth":180,"SidebarWidth":400}"""u8.ToArray()
+        ];
+        foreach (var input in inputs)
+        {
+            var preview = SettingsImport.Parse(input);
+            Assert.Equal(ImportStatus.Corrupt, preview.Status);
+            Assert.Empty(preview.Hotkeys);
+            Assert.Empty(preview.Groups);
+        }
+        var valid = SettingsImport.Parse("""{"Hotkeys":[{"Name":"\uD83C\uDF10"}]}"""u8.ToArray());
+        Assert.Equal(ImportStatus.Ready, valid.Status);
+        Assert.Equal("\U0001F310", Assert.Single(valid.Hotkeys).GetProperty("Name").GetString());
+    }
 }

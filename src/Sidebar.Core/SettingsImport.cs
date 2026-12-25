@@ -75,8 +75,12 @@ public static class SettingsImport
         {
             // StreamReader in the legacy app accepts a UTF-8 BOM.
             if (bytes.Span.StartsWith(new byte[] { 0xef, 0xbb, 0xbf })) bytes = bytes[3..];
-            using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 32 });
+            using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions
+            {
+                MaxDepth = 32, AllowDuplicateProperties = false
+            });
             var root = document.RootElement;
+            ValidateText(root);
             if (root.ValueKind != JsonValueKind.Object) return Empty(ImportStatus.Corrupt);
             var version = Property(root, "Version");
             if (version.ValueKind != JsonValueKind.Undefined &&
@@ -173,6 +177,30 @@ public static class SettingsImport
             return new(ImportStatus.Ready, layout, groups, hotkeys, warnings);
         }
         catch (JsonException) { return Empty(ImportStatus.Corrupt); }
+        // System.Text.Json can reject invalid UTF-8 or unpaired surrogates during decoding.
+        catch (InvalidOperationException) { return Empty(ImportStatus.Corrupt); }
+    }
+
+    // JsonDocument defers string decoding. Check even the keys and values retained as raw
+    // JSON so reading a hotkey or parameter in a later preview cannot throw.
+    private static void ValidateText(JsonElement value)
+    {
+        switch (value.ValueKind)
+        {
+            case JsonValueKind.Object:
+                foreach (var property in value.EnumerateObject())
+                {
+                    _ = property.Name;
+                    ValidateText(property.Value);
+                }
+                break;
+            case JsonValueKind.Array:
+                foreach (var item in value.EnumerateArray()) ValidateText(item);
+                break;
+            case JsonValueKind.String:
+                _ = value.GetString();
+                break;
+        }
     }
 
     private static SettingsPreview Empty(ImportStatus status) => new(status, Defaults, [], [], []);
