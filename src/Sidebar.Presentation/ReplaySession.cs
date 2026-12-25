@@ -6,7 +6,7 @@ namespace Sidebar.Presentation;
 
 public sealed class ReplaySession
 {
-    private readonly Dictionary<string, SeriesHistory> _histories;
+    private readonly MonitoringSession _session;
     public DateTimeOffset OriginUtc { get; }
     public long NowMs { get; }
     public DateTimeOffset NowUtc => OriginUtc.AddMilliseconds(NowMs);
@@ -16,22 +16,20 @@ public sealed class ReplaySession
     public IReadOnlyList<AlertEvent> Events { get; }
     public AlertIncident? ActiveIncident { get; }
 
-    private ReplaySession(DateTimeOffset origin, long now, List<SeriesDescription> series,
-        Dictionary<string, SeriesHistory> histories, string watchedId, AlertRule rule, AlertEvaluator evaluator)
+    private ReplaySession(DateTimeOffset origin, long now, MonitoringSession session, string watchedId)
     {
         OriginUtc = origin;
         NowMs = now;
-        Series = series.AsReadOnly();
-        _histories = histories;
+        Series = session.Series;
+        _session = session;
         WatchedId = watchedId;
-        Rule = rule;
-        Events = Array.AsReadOnly(evaluator.Events.ToArray());
-        ActiveIncident = evaluator.CurrentIncident;
+        var frame = session.Capture(watchedId, now, 15);
+        Rule = frame.Rule!;
+        Events = frame.Events;
+        ActiveIncident = frame.ActiveIncident;
     }
 
-    public HistorySnapshot Snapshot(string id, int minutes) => _histories.TryGetValue(id, out var history)
-        ? history.Snapshot(NowMs, minutes)
-        : throw new KeyNotFoundException($"Unknown series: {id}.");
+    public HistorySnapshot Snapshot(string id, int minutes) => _session.Capture(id, NowMs, minutes).History;
 
     private static readonly Dictionary<string, ReadingUnit> Known =
         Metric.All.ToDictionary(m => m.Id, m => m.Unit, StringComparer.Ordinal);
@@ -52,8 +50,7 @@ public sealed class ReplaySession
             if (now < 0 || now > (DateTimeOffset.MaxValue - origin).Ticks / TimeSpan.TicksPerMillisecond)
                 throw new InvalidDataException("Invalid session time.");
 
-            var descriptions = new List<SeriesDescription>();
-            var histories = new Dictionary<string, SeriesHistory>(StringComparer.Ordinal);
+            var descriptions = new Dictionary<string, SeriesDescription>(StringComparer.Ordinal);
             var streams = Property(root, "streams");
             if (streams.ValueKind != JsonValueKind.Array) throw new InvalidDataException("Expected streams array.");
             foreach (var stream in streams.EnumerateArray())
@@ -66,24 +63,23 @@ public sealed class ReplaySession
                 long period = Integer(stream, "periodMs");
                 if (period <= 0 || period > int.MaxValue) throw new InvalidDataException($"Invalid period for {id}.");
                 var description = new SeriesDescription(id, expected, (int)period);
-                if (!histories.TryAdd(id, new SeriesHistory(description)))
+                if (!descriptions.TryAdd(id, description))
                     throw new InvalidDataException($"Duplicate series: {id}.");
-                descriptions.Add(description);
             }
             if (descriptions.Count != Known.Count) throw new InvalidDataException("Session must contain all six series.");
 
             var watch = Property(root, "watch");
             string watchedId = String(watch, "seriesId");
-            var watched = descriptions.Find(s => s.Id == watchedId)
-                ?? throw new InvalidDataException($"Unknown watched series: {watchedId}.");
+            if (!descriptions.ContainsKey(watchedId))
+                throw new InvalidDataException($"Unknown watched series: {watchedId}.");
             var rule = new AlertRule(Number(watch, "openAtLeast"), Integer(watch, "openForMs"),
                 Number(watch, "clearBelow"), Integer(watch, "clearForMs"), Integer(watch, "cooldownMs"),
                 Boolean(watch, "enabled"));
-            var evaluator = new AlertEvaluator(watched, rule);
+            var session = new MonitoringSession(descriptions.Values, new Dictionary<string, AlertRule> { [watchedId] = rule });
             foreach (var stream in streams.EnumerateArray())
             {
                 string id = String(stream, "id");
-                var series = descriptions.Find(s => s.Id == id)!;
+                var series = descriptions[id];
                 var points = Property(stream, "points");
                 if (points.ValueKind != JsonValueKind.Array) throw new InvalidDataException($"Invalid points for {id}.");
                 foreach (var point in points.EnumerateArray())
@@ -109,10 +105,10 @@ public sealed class ReplaySession
                         } : throw new InvalidDataException($"Invalid reading for {id} at {at}.");
                         reading = Reading.NonNumeric(series, at, status);
                     }
-                    if (histories[id].Append(reading) && id == watchedId) evaluator.Accept(reading);
+                    session.Append(reading);
                 }
             }
-            return new ReplaySession(origin, now, descriptions, histories, watchedId, rule, evaluator);
+            return new ReplaySession(origin, now, session, watchedId);
         }
         catch (JsonException ex) { throw new InvalidDataException("Malformed replay JSON.", ex); }
         catch (ArgumentOutOfRangeException ex) { throw new InvalidDataException("Invalid replay metadata.", ex); }
