@@ -1,6 +1,6 @@
 # Windows validation record
 
-**Windows evidence pending.** Start with the [Windows handoff](../WINDOWS-HANDOFF.md). Copy this file to a dated record on `planning` for each validation run. Mark each scenario Pass, Fail or Not run, and attach the commit, OS build, account type, display arrangement, DPI, text scale, selected edge and work area before and after the operation. Remove machine names and addresses from captures.
+**[First Windows run, 2026-12-26](windows-validation-2026-12-26.md).** W1 remains open. Start with the [Windows handoff](../WINDOWS-HANDOFF.md). Copy this file to a dated record on `planning` for each validation run. Mark each scenario Pass, Fail or Not run, and attach the commit, OS build, account type, display arrangement, DPI, text scale, selected edge and work area before and after the operation. Remove machine names and addresses from captures.
 
 ## Select the environment
 

@@ -6,6 +6,8 @@ Use an interactive, non-elevated Windows 11 x64 console. Everything added for de
 
 [Windows checkpoint 45ecb6f](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/45ecb6f272fb1251e3126ae42910e68c1a046c16) · [Project instructions](AGENTS.md) · [Roadmap](docs/roadmap.md) · [Windows checklist](docs/windows-validation.md) · [Architecture](ARCHITECTURE.md)
 
+**[W1 results, 2026-12-26](docs/windows-validation-2026-12-26.md).** All 119 tests passed on Windows 11 x64. The operator confirmed the right sidebar, CPU and RAM readings, Enter and Escape. Resume with the one-minute and 15-minute CPU views and incident markers, then finish the remaining W1 checks. If Windows PowerShell cannot find `Get-FileHash`, see the process-only workaround in the record.
+
 ## 1. Get the working copy
 
 The public fork is `https://github.com/MartinSandeCosta/SidebarDiagnostics.git`. Work on `develop`. Read the [project instructions](AGENTS.md) from `planning`. The root solution and original `SidebarDiagnostics/` directory belong to 3.6.3. Leave any installed version and settings alone.
@@ -57,7 +59,7 @@ In the chosen working copy, execute this one command in a terminal that can stay
 
 ## 3. Compare the replay
 
-The desktop still uses a frozen synthetic session. No Windows run has been verified at this handoff.
+The desktop still uses a frozen synthetic session.
 
 | Check | Expected at the checkpoint |
 |---|---|
@@ -70,7 +72,7 @@ If the sample is missing, compare `session.json` beside the executable with `doc
 
 ## What the Mac verified
 
-A clean export of [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e) passed all 118 portable tests in Finnish, Arabic and US English environments on Apple Silicon with SDK 10.0.404. The x64 WPF application, XAML resources and desktop test project compiled with zero warnings and errors. The [.NET rehearsal](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/rehearse-release.sh) checked 407 files. The subsequent Windows bootstrap commit changed only files under `dev/`. On the Mac the [Microsoft archive](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json) matched the pin, contained the desktop runtime and SDK, and passed ZIP integrity checks. The pinned GitHub ZIP extracted with the expected launcher checksum. Running the launcher, UI and hardware still needs Windows evidence.
+A clean export of [d21201b](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/d21201b9a02562c0b3262810dbd9d18261e4f99e) passed all 118 portable tests in Finnish, Arabic and US English environments on Apple Silicon with SDK 10.0.404. The x64 WPF application, XAML resources and desktop test project compiled with zero warnings and errors. The [.NET rehearsal](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/rehearse-release.sh) checked 407 files. The subsequent Windows bootstrap commit changed only files under `dev/`. On the Mac the [Microsoft archive](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json) matched the pin, contained the desktop runtime and SDK, and passed ZIP integrity checks. The pinned GitHub ZIP extracted with the expected launcher checksum.
 
 | Existing implementation on `develop` | Where to continue |
 |---|---|

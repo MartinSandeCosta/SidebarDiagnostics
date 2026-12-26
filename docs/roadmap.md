@@ -1,6 +1,6 @@
 # Delivery plan for Windows 11
 
-**Windows 11 only, x64 first.** M0 through M11 are complete on macOS. Start [W1 on the Windows PC](../WINDOWS-HANDOFF.md) from [45ecb6f](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/45ecb6f272fb1251e3126ae42910e68c1a046c16). The desktop still runs the offline replay. No native Windows check has passed yet.
+**Windows 11 only, x64 first.** M0 through M11 are complete on macOS. [W1 on Windows 11 x64](windows-validation-2026-12-26.md) passed 119 automated tests and the first manual replay checks. Continue with CPU ranges and incident markers using the [Windows handoff](../WINDOWS-HANDOFF.md).
 
 [Product](../PRODUCT.md) · [Initial briefs](features/README.md) · [Source review](research/baseline.md) · [Windows checklist](windows-validation.md)
 
@@ -34,7 +34,7 @@ Run the [disposable tool check](https://github.com/MartinSandeCosta/SidebarDiagn
 | M1 | [5562070](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/5562070ba976ea8b6ea928149b404b12b2c043fe) passed all 13 reading and ordering tests in an isolated copy. |
 | M2 | [073a962](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/073a962c7a9edfd8f7cb7bce960f0afda752134c) passed 29 Core tests including the 13 fixture cases. The incident opens at 10:43:40, clears at 10:44:22 and survives range changes. |
 | M3 | [bacffd9](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/bacffd9c9b719454f1fb6841f34572d14c3b0fef) passed 25 presentation tests. The 1, 5 and 15 minute CPU means display as 30.4%, 36.1% and 31.1%. |
-| M4 | [4a34da6](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/4a34da65c8233d8a44f99393f2f441388c1a5ba1) compiled the WPF app and native test project for win-x64 with zero warnings. The output includes the original session file. The dependency manifest has no legacy sensor library, driver or updater. No Windows execution yet. |
+| M4 | [4a34da6](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/4a34da65c8233d8a44f99393f2f441388c1a5ba1) compiled the WPF app and native test project for win-x64 with zero warnings. The output includes the original session file. The dependency manifest has no legacy sensor library, driver or updater. See W1 for subsequent Windows execution. |
 | M5 | [219a6c5](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/219a6c51581602e37b05a6a24960564938322236) passed 44 Core tests. Counter arithmetic and display geometry are pure calculations. Windows providers and shell integration are outstanding. |
 
 **First replay verified on macOS.** At [f920dd2](https://github.com/MartinSandeCosta/SidebarDiagnostics/commit/f920dd2d64af640780a44e1c327e7e4593b20950), [the verification script](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/verify-mac.sh) passed from a clean export of the development sources and fixtures on Apple Silicon. All 44 Core and 26 presentation tests passed. The Windows application and its native test project compiled without warnings or errors. The replay shows synthetic data only. The [environment investigation](research/windows-requirements.md) reproduced a Finnish time formatting issue that M6 fixed.
@@ -56,9 +56,9 @@ Implementation lives on `develop`. A linked commit marks a verified portable mil
 
 ## Windows 11 acceptance and integration
 
-**Windows bootstrap ready for its first native run.** The [launcher](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/windows.cmd) keeps the SDK, NuGet caches, CLI state and temporary files under `dev/.local/windows/`. Verified the official 10.0.405 SDK ZIP against its SHA-512 and extracted the pinned GitHub source archive on macOS. W1 still needs to exercise the launcher, the desktop test and the interactive sample on Windows.
+**Windows bootstrap tested on x64.** The [launcher](https://github.com/MartinSandeCosta/SidebarDiagnostics/blob/develop/dev/windows.cmd) keeps the SDK, NuGet caches, CLI state and temporary files under `dev/.local/windows/`. Verified the official 10.0.405 SDK ZIP against its SHA-512 and extracted the pinned GitHub source archive on macOS. The [Windows record](windows-validation-2026-12-26.md) covers the PowerShell module lookup failure and successful retry.
 
-Start W1 in an interactive Windows 11 x64 session on the PC or a VM. Record an emulated run separately. Reserve hardware-specific claims for representative devices. Capture the build, account, displays and results in a copy of the [native checklist](windows-validation.md).
+Continue W1 in an interactive Windows 11 x64 session on the PC or a VM. Record an emulated run separately. Reserve hardware-specific claims for representative devices. Capture the build, account, displays and results in a copy of the [native checklist](windows-validation.md).
 
 | Order | Windows milestone | Exit condition |
 |---|---|---|
